@@ -223,6 +223,7 @@ textarea.campo { min-height: 80px; resize: vertical; }
 .livre-campos { display: grid; grid-template-columns: minmax(0, 2fr) 110px 110px auto; gap: 10px; align-items: end; margin-top: 12px; }
 
 .confirmado { max-width: 620px; margin: 40px auto; text-align: center; }
+.confirmado .faixa-coleta { margin: 0 auto 8px; }
 .confirmado .marca-ok { width: 96px; height: 96px; margin: 0 auto 20px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; }
 
 @media (max-width: 1000px) {
