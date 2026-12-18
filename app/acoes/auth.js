@@ -3,24 +3,14 @@ import bcrypt from 'bcryptjs';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { one, query } from '@/lib/db';
-import { COOKIE, DURACAO_DIAS, assinarSessao } from '@/lib/session';
+import { COOKIE } from '@/lib/session';
+import { abrirSessao } from '@/lib/cookie-sessao';
 import { inicio } from '@/lib/auth';
 
 const MAX_TENTATIVAS = 5;
 const BLOQUEIO_MIN = 10;
 // Hash de comparação para que um usuário inexistente leve o mesmo tempo que uma senha errada.
 const HASH_FALSO = bcrypt.hashSync('usuario-inexistente', 10);
-
-async function abrirSessao(usuario) {
-  const token = await assinarSessao(usuario);
-  (await cookies()).set(COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: DURACAO_DIAS * 24 * 60 * 60,
-  });
-}
 
 export async function entrar(_estado, form) {
   const login = String(form.get('login') || '').trim().toLowerCase();
@@ -32,7 +22,7 @@ export async function entrar(_estado, form) {
     return { erro: `Muitas tentativas erradas. Tente de novo em ${BLOQUEIO_MIN} minutos.` };
   }
 
-  const usuario = await one('SELECT id, papel, senha_hash FROM usuarios WHERE login = $1::text AND ativo', [login]);
+  const usuario = await one('SELECT id, papel, senha_hash, sessao_versao FROM usuarios WHERE login = $1::text AND ativo', [login]);
   const ok = usuario ? await bcrypt.compare(senha, usuario.senha_hash) : await bcrypt.compare(senha, HASH_FALSO).then(() => false);
   if (!ok) {
     await query(
@@ -67,7 +57,7 @@ export async function criarPrimeiroAdmin(_estado, form) {
   if (!nome || !/^[a-z0-9._-]{3,30}$/.test(login)) return { erro: 'Informe o nome e um usuário com 3 a 30 letras, números, ponto ou traço.' };
   if (senha.length < 8) return { erro: 'A senha do administrador precisa ter pelo menos 8 caracteres.' };
   const usuario = await one(
-    `INSERT INTO usuarios (nome, login, senha_hash, papel) VALUES ($1,$2,$3,'admin') RETURNING id, papel`,
+    `INSERT INTO usuarios (nome, login, senha_hash, papel) VALUES ($1,$2,$3,'admin') RETURNING id, papel, sessao_versao`,
     [nome, login, await bcrypt.hash(senha, 10)],
   );
   await abrirSessao(usuario);

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { query } from '@/lib/db';
-import { STATUS_PEDIDO, dataHoraBR } from '@/lib/formato';
+import { STATUS_PEDIDO, dataHoraBR, mesAtual } from '@/lib/formato';
 
 export const metadata = { title: 'Pedidos' };
 export const dynamic = 'force-dynamic';
@@ -29,7 +29,14 @@ export default async function Pedidos({ searchParams }) {
 
   return (
     <main className="pagina">
-      <div className="cabecalho"><h1>Pedidos</h1></div>
+      <div className="cabecalho">
+        <h1>Pedidos</h1>
+        <form action="/painel/exportar/pedidos" method="get" className="linha">
+          <label className="oculto" htmlFor="mes-exportar">Mês para exportar</label>
+          <input id="mes-exportar" type="month" name="mes" defaultValue={mesAtual()} className="campo" style={{ width: 190 }} required />
+          <button type="submit" className="botao claro">Baixar Excel do mês</button>
+        </form>
+      </div>
       <nav className="filtros" aria-label="Filtrar pedidos">
         {FILTROS.map((x) => (
           <Link key={x.chave} href={`/painel/pedidos?f=${x.chave}`} aria-current={x.chave === filtro.chave ? 'true' : undefined}>{x.nome}</Link>

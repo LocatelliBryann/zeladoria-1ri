@@ -54,6 +54,7 @@ export default async function Pesagens({ searchParams }) {
             <input id="mes" type="month" name="mes" defaultValue={mes} className="campo" style={{ width: 190 }} />
             <button className="botao claro" type="submit">Ver mês</button>
           </form>
+          <a className="botao claro" href={`/painel/exportar/pesagens?mes=${mes}`}>Baixar Excel</a>
           <Link className="botao" href={`/painel/pesagens/relatorio?mes=${mes}`}>Abrir formulário do mês</Link>
         </div>
       </div>

@@ -2,7 +2,8 @@
 import bcrypt from 'bcryptjs';
 import { revalidatePath } from 'next/cache';
 import { exigirUsuario } from '@/lib/auth';
-import { query } from '@/lib/db';
+import { abrirSessao } from '@/lib/cookie-sessao';
+import { one, query } from '@/lib/db';
 import { destinatariosCompras, enviarEmail } from '@/lib/email';
 import { UNIDADES, lerNumero } from '@/lib/formato';
 
@@ -71,17 +72,55 @@ export async function criarUsuario(_estado, form) {
   return { ok: `${nome} foi cadastrada(o).` };
 }
 
-export async function redefinirSenha(id, _estado, form) {
-  await exigirUsuario('admin');
+// Edita nome, usuário, perfil e, se informada, a senha. Trocar a senha encerra as sessões abertas da pessoa.
+export async function editarUsuario(id, _estado, form) {
+  const admin = await exigirUsuario('admin');
+  const alvo = await one('SELECT id, papel, ativo FROM usuarios WHERE id = $1', [id]);
+  if (!alvo) return { erro: 'Usuário não encontrado.' };
+  const nome = texto(form, 'nome');
+  const login = texto(form, 'login', 30).toLowerCase();
+  const papel = texto(form, 'papel');
   const senha = String(form.get('senha') || '');
-  if (senha.length < 6) return { erro: 'Mínimo de 6 caracteres.' };
-  await query('UPDATE usuarios SET senha_hash=$1 WHERE id=$2', [await bcrypt.hash(senha, 10), id]);
-  return { ok: 'Senha alterada.' };
+  if (!nome) return { erro: 'Informe o nome.' };
+  if (!/^[a-z0-9._-]{3,30}$/.test(login)) return { erro: 'O usuário deve ter de 3 a 30 letras minúsculas, números, ponto ou traço.' };
+  if (!['zeladora', 'compras', 'admin'].includes(papel)) return { erro: 'Escolha o perfil.' };
+  if (senha && senha.length < 6) return { erro: 'A nova senha precisa ter pelo menos 6 caracteres.' };
+  if (alvo.papel === 'admin' && papel !== 'admin') {
+    if (alvo.id === admin.id) return { erro: 'Você não pode tirar o seu próprio perfil de administrador.' };
+    const { n } = await one("SELECT count(*)::int AS n FROM usuarios WHERE papel = 'admin' AND ativo AND id <> $1", [id]);
+    if (n === 0) return { erro: 'O sistema precisa ter pelo menos um administrador ativo.' };
+  }
+  try {
+    if (senha) {
+      await query(
+        'UPDATE usuarios SET nome=$1, login=$2, papel=$3, senha_hash=$4, sessao_versao = sessao_versao + 1 WHERE id=$5',
+        [nome, login, papel, await bcrypt.hash(senha, 10), id],
+      );
+    } else {
+      await query('UPDATE usuarios SET nome=$1, login=$2, papel=$3 WHERE id=$4', [nome, login, papel, id]);
+    }
+  } catch (err) {
+    if (err.code === '23505' || String(err.message).includes('unique')) return { erro: 'Já existe outro usuário com esse nome de usuário.' };
+    throw err;
+  }
+  // Quem trocou a própria senha continua logado neste aparelho.
+  if (senha && id === admin.id) {
+    await abrirSessao(await one('SELECT id, papel, sessao_versao FROM usuarios WHERE id = $1', [id]));
+  }
+  revalidatePath('/painel/usuarios');
+  return { ok: senha ? 'Dados e senha atualizados. A pessoa vai precisar entrar de novo com a senha nova.' : 'Dados atualizados.' };
 }
 
 export async function alternarUsuario(id, ativo) {
   const admin = await exigirUsuario('admin');
   if (admin.id === id) return;
+  if (!ativo) {
+    const alvo = await one('SELECT papel FROM usuarios WHERE id = $1', [id]);
+    if (alvo?.papel === 'admin') {
+      const { n } = await one("SELECT count(*)::int AS n FROM usuarios WHERE papel = 'admin' AND ativo AND id <> $1", [id]);
+      if (n === 0) return;
+    }
+  }
   await query('UPDATE usuarios SET ativo=$1 WHERE id=$2', [ativo, id]);
   revalidatePath('/painel/usuarios');
 }

@@ -75,9 +75,10 @@ Cada zeladora entra com o próprio usuário, no próprio perfil do tablet, entã
 - Lista de compras consolidada por fornecedor, pronta para imprimir.
 - Catálogo editável: incluir, editar, desativar itens e transformar um item pedido fora da lista em item do catálogo.
 - Pesagens do mês, gráfico de 12 meses e o formulário F-ADM-014.
+- Exportação para Excel: pedidos do mês no modelo das planilhas de compras (uma aba por categoria, mais a lista detalhada) e pesagens no layout do F-ADM-014, com as assinaturas e uma aba de totais do ano para o indicador ambiental.
 
 **Administração**
-- Usuários com três perfis (zeladoria, compras, administrador), troca de senha e desativação.
+- Usuários com três perfis (zeladoria, compras, administrador): editar nome, usuário, perfil e senha, e desativar. Trocar a senha encerra as sessões abertas da pessoa, e o sistema nunca fica sem um administrador ativo.
 - E-mails do setor de compras, dados do cabeçalho do formulário controlado e envio de e-mail de teste.
 
 ## Design
@@ -94,7 +95,8 @@ O público é a equipe de serviços gerais, usando um tablet de 10 polegadas ent
 **Por que um web app instalável e não um APK.** O tablet tem um perfil Android para cada zeladora. Um APK teria que ser reinstalado em cada perfil a cada atualização. Como PWA, o app é instalado pela tela inicial do Chrome, abre em tela cheia e atualiza sozinho. O painel de compras é o mesmo código, no navegador.
 
 **Decisões que valem destacar**
-- **Sessão em JWT assinado (jose) num cookie httpOnly de 90 dias**, verificada no middleware. Mesmo assim, cada página relê o usuário no banco, para que desativar alguém corte o acesso na hora.
+- **Sessão em JWT assinado (jose) num cookie httpOnly de 90 dias**, verificada no middleware. Mesmo assim, cada página relê o usuário no banco, para que desativar alguém corte o acesso na hora. O token carrega uma versão da sessão: trocar a senha incrementa essa versão e derruba os outros aparelhos.
+- **Planilhas geradas no servidor com ExcelJS**, com células mescladas, bordas, formatos numéricos com a unidade ("3 cx" continua sendo o número 3) e as assinaturas embutidas como imagem.
 - **Login com bloqueio:** 5 senhas erradas bloqueiam o usuário por 10 minutos. Quando o usuário não existe, o tempo de resposta é o mesmo de uma senha errada, para não revelar quem existe.
 - **Pesagem imutável.** O registro guarda a assinatura em PNG e um SHA-256 de usuário, data, pesos, observação, horário e assinatura. Não há edição; um erro é corrigido anulando o registro com motivo, e a anulação também fica registrada (com nome e hora).
 - **Primeiro acesso protegido.** A tela `/setup` só existe enquanto não há nenhum usuário e exige um código de uso único guardado nas variáveis de ambiente.
@@ -143,7 +145,6 @@ As variáveis de ambiente estão em [`.env.example`](.env.example). A implantaç
 
 - Fila offline: guardar o pedido ou a pesagem quando o Wi-Fi cair e enviar quando voltar.
 - Aviso para a zeladora quando o pedido dela for comprado.
-- Exportar o mês para Excel no formato das planilhas antigas.
 - Estoque mínimo por item, com sugestão automática de pedido.
 
 ## English summary

@@ -2,6 +2,20 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.1.0] - 2026-12-18
+### Adicionado
+- Exportação dos pedidos do mês para Excel, no modelo das planilhas de compras, com a lista detalhada em outra aba.
+- Exportação das pesagens do mês para Excel no layout do F-ADM-014, com as assinaturas, e aba com os totais do ano para o indicador.
+- Edição completa de usuários pelo administrador: nome, usuário, perfil e senha.
+
+### Alterado
+- Trocar a senha encerra as sessões abertas da pessoa em todos os aparelhos.
+- O sistema impede ficar sem nenhum administrador ativo.
+
+### Corrigido
+- Carga inicial do catálogo no Postgres de produção (valores decimais).
+- A assinatura não é mais apagada quando o quadro muda de tamanho.
+
 ## [1.0.0] - 2026-12-18
 ### Adicionado
 - Tela da zeladora para pedir materiais de limpeza e da copa, com busca, quantidades, observações, itens fora da lista e recado para compras.

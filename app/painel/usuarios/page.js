@@ -1,7 +1,7 @@
 import { PAPEIS, exigirUsuario } from '@/lib/auth';
 import { query } from '@/lib/db';
 import { dataBR } from '@/lib/formato';
-import { alternarUsuario, criarUsuario, redefinirSenha } from '../../acoes/admin';
+import { alternarUsuario, criarUsuario, editarUsuario } from '../../acoes/admin';
 import { BotaoEnviar, FormAcao } from '../../componentes/Formulario';
 
 export const metadata = { title: 'Usuários' };
@@ -34,7 +34,7 @@ export default async function Usuarios() {
           </div>
           <div>
             <label className="rotulo" htmlFor="u-login">Usuário</label>
-            <input id="u-login" name="login" className="campo" required autoCapitalize="none" pattern="[a-z0-9._\-]{3,30}" placeholder="ex.: zizelia" />
+            <input id="u-login" name="login" className="campo" required autoCapitalize="none" pattern="[a-z0-9._\-]{3,30}" placeholder="ex.: maria.silva" />
           </div>
           <div>
             <label className="rotulo" htmlFor="u-papel">Perfil</label>
@@ -50,37 +50,55 @@ export default async function Usuarios() {
         </FormAcao>
       </section>
 
-      <div className="tabela-wrap">
-        <table className="tabela">
-          <thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th className="dir">Pedidos</th><th className="dir">Pesagens</th><th>Senha</th><th /></tr></thead>
-          <tbody>
-            {usuarios.map((u) => (
-              <tr key={u.id} className={u.ativo ? undefined : 'riscado'}>
-                <td><b>{u.nome}</b><span className="suave pequeno" style={{ display: 'block' }}>desde {dataBR(u.desde)}</span></td>
-                <td>{u.login}</td>
-                <td>{PAPEIS[u.papel]}</td>
-                <td className="dir num">{u.pedidos}</td>
-                <td className="dir num">{u.pesagens}</td>
-                <td className="motivo">
-                  <details>
-                    <summary className="botao texto">Trocar senha</summary>
-                    <FormAcao acao={redefinirSenha.bind(null, u.id)} className="linha">
-                      <input name="senha" type="password" className="campo" required minLength={6} placeholder="Nova senha" style={{ width: 170 }} autoComplete="new-password" aria-label={`Nova senha de ${u.nome}`} />
-                      <BotaoEnviar className="botao mini">Salvar</BotaoEnviar>
-                    </FormAcao>
-                  </details>
-                </td>
-                <td className="motivo">
-                  {u.id !== eu.id && (
-                    <form action={alternarUsuario.bind(null, u.id, !u.ativo)}>
-                      <BotaoEnviar className={u.ativo ? 'botao perigo mini' : 'botao claro mini'}>{u.ativo ? 'Desativar' : 'Reativar'}</BotaoEnviar>
-                    </form>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="tabela-wrap catalogo usuarios">
+        <div className="cat-linha cat-cab"><span>Nome</span><span>Usuário</span><span>Perfil</span><span className="dir">Pedidos</span><span className="dir">Pesagens</span><span /></div>
+        {usuarios.map((u) => (
+          <details key={u.id} className={`edicao${u.ativo ? '' : ' inativo'}`}>
+            <summary className="cat-linha">
+              <b>
+                {u.nome}
+                {u.id === eu.id && <span className="selo enviado" style={{ marginLeft: 8 }}>você</span>}
+                {!u.ativo && <span className="selo cancelado" style={{ marginLeft: 8 }}>desativado</span>}
+              </b>
+              <span>{u.login}</span>
+              <span>{PAPEIS[u.papel]}</span>
+              <span className="dir num">{u.pedidos}</span>
+              <span className="dir num">{u.pesagens}</span>
+              <span className="botao texto" style={{ justifySelf: 'end' }}>Editar</span>
+            </summary>
+            <div style={{ padding: '4px 16px 20px' }}>
+              <FormAcao acao={editarUsuario.bind(null, u.id)} className="grade-form">
+                <div>
+                  <label className="rotulo" htmlFor={`n${u.id}`}>Nome</label>
+                  <input id={`n${u.id}`} name="nome" className="campo" defaultValue={u.nome} required maxLength={120} />
+                </div>
+                <div>
+                  <label className="rotulo" htmlFor={`l${u.id}`}>Usuário</label>
+                  <input id={`l${u.id}`} name="login" className="campo" defaultValue={u.login} required autoCapitalize="none" pattern="[a-z0-9._\-]{3,30}" />
+                </div>
+                <div>
+                  <label className="rotulo" htmlFor={`p${u.id}`}>Perfil</label>
+                  <select id={`p${u.id}`} name="papel" className="campo" defaultValue={u.papel}>
+                    {Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="rotulo" htmlFor={`s${u.id}`}>Nova senha</label>
+                  <input id={`s${u.id}`} name="senha" type="password" className="campo" minLength={6} placeholder="Deixe em branco para manter" autoComplete="new-password" />
+                </div>
+                <BotaoEnviar>Salvar alterações</BotaoEnviar>
+              </FormAcao>
+              <div className="linha entre" style={{ marginTop: 16 }}>
+                <p className="suave pequeno">Cadastrado em {dataBR(u.desde)}. Ao trocar a senha, a pessoa precisa entrar de novo em todos os aparelhos.</p>
+                {u.id !== eu.id && (
+                  <form action={alternarUsuario.bind(null, u.id, !u.ativo)}>
+                    <BotaoEnviar className={u.ativo ? 'botao perigo mini' : 'botao claro mini'}>{u.ativo ? 'Desativar usuário' : 'Reativar usuário'}</BotaoEnviar>
+                  </form>
+                )}
+              </div>
+            </div>
+          </details>
+        ))}
       </div>
     </main>
   );

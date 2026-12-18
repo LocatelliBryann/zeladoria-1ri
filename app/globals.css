@@ -349,3 +349,5 @@ details.edicao[open] { background: #f7f9fc; }
 .catalogo details.inativo summary { color: var(--mute); }
 .catalogo .dir { text-align: right; }
 @media (max-width: 760px) { .catalogo .cat-linha { grid-template-columns: minmax(0, 1fr) auto; } .catalogo .cat-linha > :nth-child(n+2):not(:last-child) { display: none; } }
+.usuarios .cat-linha { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 140px 90px 90px 90px; }
+.grade-form > .aviso { grid-column: 1 / -1; }

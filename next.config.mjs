@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ['@electric-sql/pglite'],
+  serverExternalPackages: ['@electric-sql/pglite', 'exceljs'],
+  // O logo entra no cabeçalho da planilha de pesagens, lido do disco pela função.
+  outputFileTracingIncludes: { '/painel/exportar/pesagens': ['./public/logo-escuro.png'] },
   experimental: { serverActions: { bodySizeLimit: '1mb' } },
   async headers() {
     return [{
