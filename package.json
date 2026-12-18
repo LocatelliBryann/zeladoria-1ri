@@ -1,0 +1,33 @@
+{
+  "name": "zeladoria-1ri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pedidos de materiais e pesagem de recicláveis da zeladoria do 1º Registro de Imóveis de Joinville",
+  "author": "Bryann Locatelli",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
+    "next": "^15.5.31",
+    "nodemailer": "^10.6.7",
+    "postgres": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
+  }
+}

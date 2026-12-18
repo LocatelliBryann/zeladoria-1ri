@@ -1,0 +1,2047 @@
+[
+ {
+  "categoria": "copa",
+  "nome": "Lustra Móveis",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 15.38,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 14.28
+   },
+   {
+    "mes": "2026-06",
+    "preco": 14.28
+   },
+   {
+    "mes": "2026-10",
+    "preco": 15.38
+   },
+   {
+    "mes": "2026-11",
+    "preco": 15.38
+   },
+   {
+    "mes": "2026-12",
+    "preco": 15.38
+   }
+  ],
+  "ordem": 0,
+  "pedidos_ano": 5
+ },
+ {
+  "categoria": "copa",
+  "nome": "Freeco",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 14.49,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 14.49
+   },
+   {
+    "mes": "2026-03",
+    "preco": 19.48
+   },
+   {
+    "mes": "2026-04",
+    "preco": 14.49
+   },
+   {
+    "mes": "2026-06",
+    "preco": 19.48
+   },
+   {
+    "mes": "2026-09",
+    "preco": 19.48
+   },
+   {
+    "mes": "2026-10",
+    "preco": 20.68
+   },
+   {
+    "mes": "2026-11",
+    "preco": 14.49
+   },
+   {
+    "mes": "2026-12",
+    "preco": 14.49
+   }
+  ],
+  "ordem": 1,
+  "pedidos_ano": 9
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sabão em pó (Tixan)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 19.98,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 23.78
+   },
+   {
+    "mes": "2026-04",
+    "preco": 18.98
+   },
+   {
+    "mes": "2026-05",
+    "preco": 18.9
+   },
+   {
+    "mes": "2026-06",
+    "preco": 24.9
+   },
+   {
+    "mes": "2026-08",
+    "preco": 19.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 22.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 24.9
+   },
+   {
+    "mes": "2026-11",
+    "preco": 20.98
+   },
+   {
+    "mes": "2026-12",
+    "preco": 19.98
+   }
+  ],
+  "ordem": 2,
+  "pedidos_ano": 10
+ },
+ {
+  "categoria": "copa",
+  "nome": "Veja multiuso (rosa) FLORAL",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 6.58,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 5.58
+   },
+   {
+    "mes": "2026-04",
+    "preco": 5.38
+   },
+   {
+    "mes": "2026-06",
+    "preco": 5.68
+   },
+   {
+    "mes": "2026-08",
+    "preco": 5.88
+   },
+   {
+    "mes": "2026-09",
+    "preco": 5.88
+   },
+   {
+    "mes": "2026-11",
+    "preco": 6.58
+   }
+  ],
+  "ordem": 3,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "copa",
+  "nome": "Veja limpeza (secagem rápida)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 14.98,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 15.28
+   },
+   {
+    "mes": "2026-08",
+    "preco": 14.98
+   },
+   {
+    "mes": "2026-12",
+    "preco": 14.98
+   }
+  ],
+  "ordem": 4,
+  "pedidos_ano": 5
+ },
+ {
+  "categoria": "copa",
+  "nome": "Detergente Gel Clorado (Zavaski) 5L",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 28.78,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 25.78
+   },
+   {
+    "mes": "2026-03",
+    "preco": 23.98
+   },
+   {
+    "mes": "2026-04",
+    "preco": 25.78
+   },
+   {
+    "mes": "2026-05",
+    "preco": 26.38
+   },
+   {
+    "mes": "2026-08",
+    "preco": 28.78
+   },
+   {
+    "mes": "2026-09",
+    "preco": 28.78
+   },
+   {
+    "mes": "2026-10",
+    "preco": 28.78
+   },
+   {
+    "mes": "2026-11",
+    "preco": 28.78
+   },
+   {
+    "mes": "2026-12",
+    "preco": 28.78
+   }
+  ],
+  "ordem": 5,
+  "pedidos_ano": 9
+ },
+ {
+  "categoria": "copa",
+  "nome": "Gel adesivo",
+  "unidade": "un",
+  "fornecedor": "Giassi",
+  "ultimo_preco": 28.47,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 26.97
+   },
+   {
+    "mes": "2026-04",
+    "preco": 26.97
+   },
+   {
+    "mes": "2026-05",
+    "preco": 26.97
+   },
+   {
+    "mes": "2026-10",
+    "preco": 26.97
+   },
+   {
+    "mes": "2026-12",
+    "preco": 28.47
+   }
+  ],
+  "ordem": 6,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "copa",
+  "nome": "Água garrafa",
+  "unidade": "un",
+  "fornecedor": "Sam's",
+  "ultimo_preco": 1.18,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 1.18
+   }
+  ],
+  "ordem": 7,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "copa",
+  "nome": "Agua (copo)",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 0.76,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 0.76
+   },
+   {
+    "mes": "2026-05",
+    "preco": 0.76
+   },
+   {
+    "mes": "2026-10",
+    "preco": 0.76
+   },
+   {
+    "mes": "2026-12",
+    "preco": 0.76
+   }
+  ],
+  "ordem": 8,
+  "pedidos_ano": 5
+ },
+ {
+  "categoria": "copa",
+  "nome": "Agua com gás",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 9,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "copa",
+  "nome": "Açucar (5kg)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 14.6,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 19.5
+   },
+   {
+    "mes": "2026-03",
+    "preco": 19.01
+   },
+   {
+    "mes": "2026-04",
+    "preco": 17.05
+   },
+   {
+    "mes": "2026-05",
+    "preco": 16.07
+   },
+   {
+    "mes": "2026-06",
+    "preco": 18.52
+   },
+   {
+    "mes": "2026-08",
+    "preco": 15.58
+   },
+   {
+    "mes": "2026-09",
+    "preco": 14.6
+   }
+  ],
+  "ordem": 10,
+  "pedidos_ano": 7
+ },
+ {
+  "categoria": "copa",
+  "nome": "Nescau (1kg)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 28.98,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 28.78
+   },
+   {
+    "mes": "2026-06",
+    "preco": 22.98
+   },
+   {
+    "mes": "2026-11",
+    "preco": 28.98
+   }
+  ],
+  "ordem": 11,
+  "pedidos_ano": 4
+ },
+ {
+  "categoria": "copa",
+  "nome": "Zerocal",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 10.9,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 8.98
+   },
+   {
+    "mes": "2026-03",
+    "preco": 7.49
+   },
+   {
+    "mes": "2026-05",
+    "preco": 10.9
+   },
+   {
+    "mes": "2026-09",
+    "preco": 10.9
+   },
+   {
+    "mes": "2026-11",
+    "preco": 10.9
+   },
+   {
+    "mes": "2026-12",
+    "preco": 10.9
+   }
+  ],
+  "ordem": 12,
+  "pedidos_ano": 8
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sache de açucar",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 13,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sucralose",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 19.98,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 19.98
+   }
+  ],
+  "ordem": 14,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sache de maionese (400gr)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 11.9,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 9.9
+   },
+   {
+    "mes": "2026-03",
+    "preco": 9.9
+   },
+   {
+    "mes": "2026-05",
+    "preco": 9.9
+   },
+   {
+    "mes": "2026-06",
+    "preco": 9.9
+   },
+   {
+    "mes": "2026-08",
+    "preco": 9.9
+   },
+   {
+    "mes": "2026-09",
+    "preco": 9.9
+   },
+   {
+    "mes": "2026-10",
+    "preco": 11.9
+   }
+  ],
+  "ordem": 15,
+  "pedidos_ano": 9
+ },
+ {
+  "categoria": "copa",
+  "nome": "Papel toalha",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": 16.99,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 6.98
+   },
+   {
+    "mes": "2026-03",
+    "preco": 7.64
+   },
+   {
+    "mes": "2026-04",
+    "preco": 5.66
+   },
+   {
+    "mes": "2026-05",
+    "preco": 6.66
+   },
+   {
+    "mes": "2026-06",
+    "preco": 18.98
+   },
+   {
+    "mes": "2026-08",
+    "preco": 18.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 18.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 15.28
+   },
+   {
+    "mes": "2026-11",
+    "preco": 15.99
+   },
+   {
+    "mes": "2026-12",
+    "preco": 16.99
+   }
+  ],
+  "ordem": 16,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "copa",
+  "nome": "Café",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 24.98,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 33.9
+   },
+   {
+    "mes": "2026-03",
+    "preco": 29.98
+   },
+   {
+    "mes": "2026-04",
+    "preco": 26.98
+   },
+   {
+    "mes": "2026-05",
+    "preco": 27.98
+   },
+   {
+    "mes": "2026-06",
+    "preco": 29.98
+   },
+   {
+    "mes": "2026-08",
+    "preco": 24.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 24.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 24.98
+   },
+   {
+    "mes": "2026-11",
+    "preco": 24.98
+   },
+   {
+    "mes": "2026-12",
+    "preco": 24.98
+   }
+  ],
+  "ordem": 17,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "copa",
+  "nome": "Leite integral",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": 3.98,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 3.48
+   },
+   {
+    "mes": "2026-03",
+    "preco": 4.08
+   },
+   {
+    "mes": "2026-04",
+    "preco": 5.28
+   },
+   {
+    "mes": "2026-05",
+    "preco": 5.18
+   },
+   {
+    "mes": "2026-06",
+    "preco": 4.78
+   },
+   {
+    "mes": "2026-08",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 4.78
+   },
+   {
+    "mes": "2026-11",
+    "preco": 4.68
+   },
+   {
+    "mes": "2026-12",
+    "preco": 3.98
+   }
+  ],
+  "ordem": 18,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "copa",
+  "nome": "Leite 0% lactose",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": 5.38,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 3.98
+   },
+   {
+    "mes": "2026-03",
+    "preco": 4.28
+   },
+   {
+    "mes": "2026-04",
+    "preco": 5.68
+   },
+   {
+    "mes": "2026-05",
+    "preco": 5.68
+   },
+   {
+    "mes": "2026-06",
+    "preco": 5.98
+   },
+   {
+    "mes": "2026-08",
+    "preco": 6.38
+   },
+   {
+    "mes": "2026-09",
+    "preco": 5.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 5.68
+   },
+   {
+    "mes": "2026-11",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-12",
+    "preco": 5.38
+   }
+  ],
+  "ordem": 19,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "copa",
+  "nome": "Leite desnatado",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 20,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "copa",
+  "nome": "Filtro de café",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 4.98,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 3.98
+   },
+   {
+    "mes": "2026-03",
+    "preco": 3.98
+   },
+   {
+    "mes": "2026-04",
+    "preco": 4.18
+   },
+   {
+    "mes": "2026-05",
+    "preco": 3.48
+   },
+   {
+    "mes": "2026-06",
+    "preco": 4.58
+   },
+   {
+    "mes": "2026-08",
+    "preco": 4.48
+   },
+   {
+    "mes": "2026-09",
+    "preco": 4.38
+   },
+   {
+    "mes": "2026-10",
+    "preco": 4.48
+   },
+   {
+    "mes": "2026-11",
+    "preco": 4.98
+   }
+  ],
+  "ordem": 21,
+  "pedidos_ano": 10
+ },
+ {
+  "categoria": "copa",
+  "nome": "Guardanapo",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 6.58,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-03",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-04",
+    "preco": 6.18
+   },
+   {
+    "mes": "2026-09",
+    "preco": 6.58
+   },
+   {
+    "mes": "2026-10",
+    "preco": 6.58
+   },
+   {
+    "mes": "2026-12",
+    "preco": 6.58
+   }
+  ],
+  "ordem": 22,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "copa",
+  "nome": "Azeite (1 litro)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 56.98,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 64.98
+   },
+   {
+    "mes": "2026-04",
+    "preco": 64.98
+   },
+   {
+    "mes": "2026-05",
+    "preco": 64.98
+   },
+   {
+    "mes": "2026-06",
+    "preco": 60.98
+   },
+   {
+    "mes": "2026-08",
+    "preco": 59.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 56.98
+   },
+   {
+    "mes": "2026-11",
+    "preco": 56.98
+   }
+  ],
+  "ordem": 23,
+  "pedidos_ano": 7
+ },
+ {
+  "categoria": "copa",
+  "nome": "Palito de dente",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 1.15,
+  "historico": [
+   {
+    "mes": "2026-04",
+    "preco": 1.15
+   }
+  ],
+  "ordem": 24,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "copa",
+  "nome": "Vinagre",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 2.58,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 2.38
+   },
+   {
+    "mes": "2026-03",
+    "preco": 2.38
+   },
+   {
+    "mes": "2026-04",
+    "preco": 2.38
+   },
+   {
+    "mes": "2026-06",
+    "preco": 2.38
+   },
+   {
+    "mes": "2026-09",
+    "preco": 2.38
+   },
+   {
+    "mes": "2026-11",
+    "preco": 2.58
+   }
+  ],
+  "ordem": 25,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sapólio",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 9.9,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 9.9
+   }
+  ],
+  "ordem": 26,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "copa",
+  "nome": "Toalex (pano reutilizável)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 19.9,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 12.49
+   },
+   {
+    "mes": "2026-07",
+    "preco": 13.33
+   },
+   {
+    "mes": "2026-08",
+    "preco": 19.9
+   }
+  ],
+  "ordem": 27,
+  "pedidos_ano": 4
+ },
+ {
+  "categoria": "copa",
+  "nome": "Coala (Tuti Fruti)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 15.9,
+  "historico": [
+   {
+    "mes": "2026-07",
+    "preco": 15.68
+   },
+   {
+    "mes": "2026-08",
+    "preco": 15.68
+   },
+   {
+    "mes": "2026-09",
+    "preco": 15.68
+   },
+   {
+    "mes": "2026-10",
+    "preco": 15.9
+   }
+  ],
+  "ordem": 28,
+  "pedidos_ano": 4
+ },
+ {
+  "categoria": "copa",
+  "nome": "Bom ar meninos",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 21.9,
+  "historico": [
+   {
+    "mes": "2026-04",
+    "preco": 21.9
+   },
+   {
+    "mes": "2026-06",
+    "preco": 21.9
+   }
+  ],
+  "ordem": 29,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "copa",
+  "nome": "Bom ar meninas (automático)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 36.9,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 29.98
+   },
+   {
+    "mes": "2026-03",
+    "preco": 33.68
+   },
+   {
+    "mes": "2026-05",
+    "preco": 33.68
+   },
+   {
+    "mes": "2026-06",
+    "preco": 33.68
+   },
+   {
+    "mes": "2026-10",
+    "preco": 27.9
+   },
+   {
+    "mes": "2026-12",
+    "preco": 36.9
+   }
+  ],
+  "ordem": 30,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "copa",
+  "nome": "Amaciante (2L)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 9.38,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 9.38
+   }
+  ],
+  "ordem": 31,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "copa",
+  "nome": "Plastico filme",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 4.88,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 4.18
+   },
+   {
+    "mes": "2026-04",
+    "preco": 4.18
+   },
+   {
+    "mes": "2026-05",
+    "preco": 4.28
+   },
+   {
+    "mes": "2026-06",
+    "preco": 4.68
+   },
+   {
+    "mes": "2026-08",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 4.88
+   }
+  ],
+  "ordem": 32,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "copa",
+  "nome": "Papel aluminio",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 10.38,
+  "historico": [
+   {
+    "mes": "2026-06",
+    "preco": 10.38
+   },
+   {
+    "mes": "2026-08",
+    "preco": 10.38
+   }
+  ],
+  "ordem": 33,
+  "pedidos_ano": 3
+ },
+ {
+  "categoria": "copa",
+  "nome": "Plastico de freezer",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 6.58,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 3.98
+   },
+   {
+    "mes": "2026-03",
+    "preco": 4.88
+   },
+   {
+    "mes": "2026-04",
+    "preco": 4.88
+   },
+   {
+    "mes": "2026-05",
+    "preco": 6.78
+   },
+   {
+    "mes": "2026-06",
+    "preco": 7.58
+   },
+   {
+    "mes": "2026-08",
+    "preco": 6.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 5.9
+   },
+   {
+    "mes": "2026-10",
+    "preco": 6.58
+   }
+  ],
+  "ordem": 34,
+  "pedidos_ano": 9
+ },
+ {
+  "categoria": "copa",
+  "nome": "Chá",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 4.98,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 3.18
+   },
+   {
+    "mes": "2026-08",
+    "preco": 3.78
+   },
+   {
+    "mes": "2026-09",
+    "preco": 3.78
+   },
+   {
+    "mes": "2026-10",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-11",
+    "preco": 4.98
+   }
+  ],
+  "ordem": 35,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "copa",
+  "nome": "Chá Dra. Bianca",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 17.98,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 17.98
+   }
+  ],
+  "ordem": 36,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "copa",
+  "nome": "Vassoura (Noviça)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 24.98,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 18.98
+   },
+   {
+    "mes": "2026-12",
+    "preco": 24.98
+   }
+  ],
+  "ordem": 37,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "copa",
+  "nome": "Saco para aspirador Electrolux",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 38,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "copa",
+  "nome": "Essência Aspirador",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 39,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sal",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 5.28,
+  "historico": [
+   {
+    "mes": "2026-06",
+    "preco": 4.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 5.28
+   }
+  ],
+  "ordem": 40,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sabão em barra",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 41,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "copa",
+  "nome": "Shampoo",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 32.99,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 32.99
+   }
+  ],
+  "ordem": 42,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "copa",
+  "nome": "Condicionador",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 34.48,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 32.99
+   },
+   {
+    "mes": "2026-04",
+    "preco": 34.48
+   }
+  ],
+  "ordem": 43,
+  "pedidos_ano": 3
+ },
+ {
+  "categoria": "copa",
+  "nome": "Sabonete líquido (2L)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 42.89,
+  "historico": [
+   {
+    "mes": "2026-04",
+    "preco": 49.98
+   },
+   {
+    "mes": "2026-05",
+    "preco": 42.89
+   },
+   {
+    "mes": "2026-08",
+    "preco": 42.89
+   }
+  ],
+  "ordem": 44,
+  "pedidos_ano": 4
+ },
+ {
+  "categoria": "copa",
+  "nome": "Escova multiuso",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 10.68,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 12.58
+   },
+   {
+    "mes": "2026-04",
+    "preco": 10.68
+   }
+  ],
+  "ordem": 45,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "copa",
+  "nome": "Mexedor pequeno (açúcar)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 18.58,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 13.49
+   },
+   {
+    "mes": "2026-06",
+    "preco": 17.61
+   },
+   {
+    "mes": "2026-11",
+    "preco": 18.58
+   }
+  ],
+  "ordem": 46,
+  "pedidos_ano": 3
+ },
+ {
+  "categoria": "copa",
+  "nome": "Bombril",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 2.78,
+  "historico": [
+   {
+    "mes": "2026-08",
+    "preco": 2.78
+   }
+  ],
+  "ordem": 47,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Álcool 70 (5 litros)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 39.99,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 39.17
+   },
+   {
+    "mes": "2026-04",
+    "preco": 39.17
+   },
+   {
+    "mes": "2026-05",
+    "preco": 39.17
+   },
+   {
+    "mes": "2026-11",
+    "preco": 39.99
+   }
+  ],
+  "ordem": 0,
+  "pedidos_ano": 9
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Agua sanitária (5 litros)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 11.98,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 9.99
+   },
+   {
+    "mes": "2026-03",
+    "preco": 9.09
+   },
+   {
+    "mes": "2026-04",
+    "preco": 12.98
+   },
+   {
+    "mes": "2026-05",
+    "preco": 10.98
+   },
+   {
+    "mes": "2026-06",
+    "preco": 11.98
+   },
+   {
+    "mes": "2026-08",
+    "preco": 11.98
+   },
+   {
+    "mes": "2026-09",
+    "preco": 12.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 10.98
+   },
+   {
+    "mes": "2026-11",
+    "preco": 11.24
+   },
+   {
+    "mes": "2026-12",
+    "preco": 11.98
+   }
+  ],
+  "ordem": 1,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Sabonete liquido (5 litros)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 34.34,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 29.77
+   },
+   {
+    "mes": "2026-04",
+    "preco": 29.77
+   },
+   {
+    "mes": "2026-05",
+    "preco": 34.34
+   },
+   {
+    "mes": "2026-06",
+    "preco": 50.96
+   },
+   {
+    "mes": "2026-11",
+    "preco": 34.34
+   }
+  ],
+  "ordem": 2,
+  "pedidos_ano": 7
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Desinfetante (floral)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 12.48,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 10.9
+   },
+   {
+    "mes": "2026-03",
+    "preco": 10.9
+   },
+   {
+    "mes": "2026-04",
+    "preco": 10.9
+   },
+   {
+    "mes": "2026-05",
+    "preco": 10.9
+   },
+   {
+    "mes": "2026-06",
+    "preco": 11.9
+   },
+   {
+    "mes": "2026-08",
+    "preco": 13.18
+   },
+   {
+    "mes": "2026-09",
+    "preco": 13.18
+   },
+   {
+    "mes": "2026-10",
+    "preco": 12.48
+   },
+   {
+    "mes": "2026-11",
+    "preco": 12.48
+   },
+   {
+    "mes": "2026-12",
+    "preco": 12.48
+   }
+  ],
+  "ordem": 3,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Detergente (5 litros)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 25.98,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 22.48
+   },
+   {
+    "mes": "2026-03",
+    "preco": 22.98
+   },
+   {
+    "mes": "2026-04",
+    "preco": 22.98
+   },
+   {
+    "mes": "2026-05",
+    "preco": 22.98
+   },
+   {
+    "mes": "2026-06",
+    "preco": 24.98
+   },
+   {
+    "mes": "2026-08",
+    "preco": 25.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 24.38
+   },
+   {
+    "mes": "2026-11",
+    "preco": 25.98
+   },
+   {
+    "mes": "2026-12",
+    "preco": 25.98
+   }
+  ],
+  "ordem": 4,
+  "pedidos_ano": 10
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Escova sanitária",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 36.68,
+  "historico": [
+   {
+    "mes": "2026-01",
+    "preco": 36.68
+   }
+  ],
+  "ordem": 5,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Gel Antiséptico",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 6,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Papel higiênico (rolo)",
+  "unidade": "rolo",
+  "fornecedor": null,
+  "ultimo_preco": 27.79,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 27.79
+   },
+   {
+    "mes": "2026-10",
+    "preco": 27.79
+   }
+  ],
+  "ordem": 7,
+  "pedidos_ano": 7
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Papel cai cai",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": 99.67,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 99.67
+   },
+   {
+    "mes": "2026-04",
+    "preco": 99.67
+   },
+   {
+    "mes": "2026-05",
+    "preco": 99.67
+   },
+   {
+    "mes": "2026-10",
+    "preco": 99.67
+   },
+   {
+    "mes": "2026-11",
+    "preco": 99.67
+   }
+  ],
+  "ordem": 8,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Papel toalha",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": 81.58,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 81.58
+   },
+   {
+    "mes": "2026-04",
+    "preco": 81.58
+   },
+   {
+    "mes": "2026-05",
+    "preco": 81.58
+   },
+   {
+    "mes": "2026-10",
+    "preco": 81.58
+   },
+   {
+    "mes": "2026-11",
+    "preco": 81.58
+   }
+  ],
+  "ordem": 9,
+  "pedidos_ano": 11
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Saco de lixo azul 60L",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 43.91,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 43.91
+   },
+   {
+    "mes": "2026-11",
+    "preco": 43.91
+   }
+  ],
+  "ordem": 10,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Saco de lixo amarelo 60L",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 11,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Saco de lixo vermelho 60L",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 43.91,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 43.91
+   }
+  ],
+  "ordem": 12,
+  "pedidos_ano": 3
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Saco de lixo verde 60L",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 13,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Saco de lixo preto 20L",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 8.89,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 8.85
+   },
+   {
+    "mes": "2026-05",
+    "preco": 8.89
+   }
+  ],
+  "ordem": 14,
+  "pedidos_ano": 7
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Saco de lixo preto 60L (reforçado)",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 47.93,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 47.93
+   },
+   {
+    "mes": "2026-05",
+    "preco": 47.93
+   },
+   {
+    "mes": "2026-10",
+    "preco": 47.93
+   },
+   {
+    "mes": "2026-11",
+    "preco": 47.93
+   }
+  ],
+  "ordem": 15,
+  "pedidos_ano": 8
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Saco de lixo preto 100L (reforçado)",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 79.28,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 76.78
+   },
+   {
+    "mes": "2026-11",
+    "preco": 79.28
+   }
+  ],
+  "ordem": 16,
+  "pedidos_ano": 6
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Limpa carpetes Al - 30",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 96.6,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 96.6
+   }
+  ],
+  "ordem": 17,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Limpa vidro",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 18,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Esponja",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 1.36,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 1.35
+   },
+   {
+    "mes": "2026-04",
+    "preco": 1.35
+   },
+   {
+    "mes": "2026-05",
+    "preco": 1.36
+   }
+  ],
+  "ordem": 19,
+  "pedidos_ano": 8
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Luvas CA-M",
+  "unidade": "par",
+  "fornecedor": null,
+  "ultimo_preco": 6.59,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 6.59
+   }
+  ],
+  "ordem": 20,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Luva Plástica descartável",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 21,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Luva Nitrílica",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 22,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Copo descartavel 180ml (biodegradável)",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": 6.98,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 6.98
+   },
+   {
+    "mes": "2026-10",
+    "preco": 6.98
+   }
+  ],
+  "ordem": 23,
+  "pedidos_ano": 4
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Copo descartavel cafezinho 60ml (biodegradável)",
+  "unidade": "cx",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 24,
+  "pedidos_ano": 3
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "AL-95 Alvejante clorado em gel (2L)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 25,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Refil para esfregão",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 26,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Refil Mop molhado",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 18.35,
+  "historico": [],
+  "ordem": 27,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Esponja mágica (pacote com 6)",
+  "unidade": "pct",
+  "fornecedor": null,
+  "ultimo_preco": 7.23,
+  "historico": [
+   {
+    "mes": "2026-03",
+    "preco": 6.7
+   },
+   {
+    "mes": "2026-04",
+    "preco": 6.7
+   },
+   {
+    "mes": "2026-05",
+    "preco": 6.7
+   },
+   {
+    "mes": "2026-10",
+    "preco": 7.23
+   }
+  ],
+  "ordem": 28,
+  "pedidos_ano": 5
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Esponja verde de esfregão minilock",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 29,
+  "pedidos_ano": 3
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Esponja branca de esfregão minilock",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 30,
+  "pedidos_ano": 2
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Aromatizador de parede (porcelana)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 46.15,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 46.15
+   }
+  ],
+  "ordem": 31,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Limpa Porcelanato (5L)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": 103.75,
+  "historico": [
+   {
+    "mes": "2026-05",
+    "preco": 103.75
+   }
+  ],
+  "ordem": 32,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Pano lustra móvel (38cmx58cm)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 33,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Pano de pia (40x30) com 4",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 34,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Pano de chão (50cmx70cm)",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 35,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Pano de chão Turquesa",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 36,
+  "pedidos_ano": 0
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Refil rodo de borracha 25cm",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 37,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Refil rodo de borracha 35cm",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 38,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Cabo extensor",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 39,
+  "pedidos_ano": 1
+ },
+ {
+  "categoria": "limpeza",
+  "nome": "Sapatos de segurança nº35",
+  "unidade": "un",
+  "fornecedor": null,
+  "ultimo_preco": null,
+  "historico": [],
+  "ordem": 40,
+  "pedidos_ano": 0
+ }
+]
