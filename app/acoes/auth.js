@@ -27,24 +27,24 @@ export async function entrar(_estado, form) {
   const senha = String(form.get('senha') || '');
   if (!login || !senha) return { erro: 'Preencha o usuário e a senha.' };
 
-  const falha = await one('SELECT tentativas, bloqueado_ate FROM login_falhas WHERE login = $1', [login]);
+  const falha = await one('SELECT tentativas, bloqueado_ate FROM login_falhas WHERE login = $1::text', [login]);
   if (falha?.bloqueado_ate && new Date(falha.bloqueado_ate) > new Date()) {
     return { erro: `Muitas tentativas erradas. Tente de novo em ${BLOQUEIO_MIN} minutos.` };
   }
 
-  const usuario = await one('SELECT id, papel, senha_hash FROM usuarios WHERE login = $1 AND ativo', [login]);
+  const usuario = await one('SELECT id, papel, senha_hash FROM usuarios WHERE login = $1::text AND ativo', [login]);
   const ok = usuario ? await bcrypt.compare(senha, usuario.senha_hash) : await bcrypt.compare(senha, HASH_FALSO).then(() => false);
   if (!ok) {
     await query(
       `INSERT INTO login_falhas (login, tentativas) VALUES ($1, 1)
        ON CONFLICT (login) DO UPDATE SET
          tentativas = CASE WHEN login_falhas.bloqueado_ate < now() THEN 1 ELSE login_falhas.tentativas + 1 END,
-         bloqueado_ate = CASE WHEN login_falhas.tentativas + 1 >= $2 THEN now() + ($3 || ' minutes')::interval ELSE NULL END`,
+         bloqueado_ate = CASE WHEN login_falhas.tentativas + 1 >= $2::int THEN now() + ($3::text || ' minutes')::interval ELSE NULL END`,
       [login, MAX_TENTATIVAS, String(BLOQUEIO_MIN)],
     );
     return { erro: 'Usuário ou senha incorretos.' };
   }
-  await query('DELETE FROM login_falhas WHERE login = $1', [login]);
+  await query('DELETE FROM login_falhas WHERE login = $1::text', [login]);
   await abrirSessao(usuario);
   redirect(inicio(usuario.papel));
 }

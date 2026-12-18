@@ -25,7 +25,7 @@ export default async function Pesagens({ searchParams }) {
   const registros = await query(
     `SELECT p.*, to_char(p.data,'YYYY-MM-DD') AS dia, u.nome, c.nome AS cancelou
      FROM pesagens p JOIN usuarios u ON u.id = p.usuario_id LEFT JOIN usuarios c ON c.id = p.cancelada_por
-     WHERE to_char(p.data,'YYYY-MM') = $1 ORDER BY p.data, p.id`,
+     WHERE to_char(p.data,'YYYY-MM') = $1::text ORDER BY p.data, p.id`,
     [mes],
   );
   const validos = registros.filter((r) => !r.cancelada);
@@ -34,7 +34,7 @@ export default async function Pesagens({ searchParams }) {
   const meses = mesesAte(mes, 12);
   const historico = await query(
     `SELECT to_char(data,'YYYY-MM') AS mes, sum(papel) AS papel, sum(plastico) AS plastico, sum(metal) AS metal, sum(vidro) AS vidro
-     FROM pesagens WHERE NOT cancelada AND to_char(data,'YYYY-MM') BETWEEN $1 AND $2 GROUP BY 1`,
+     FROM pesagens WHERE NOT cancelada AND to_char(data,'YYYY-MM') BETWEEN $1::text AND $2::text GROUP BY 1`,
     [meses[0], meses[11]],
   );
   const porMes = new Map(historico.map((h) => [h.mes, h]));

@@ -11,7 +11,7 @@ export default async function Pesagem() {
   const registros = await query(
     `SELECT p.id, to_char(p.data,'YYYY-MM-DD') AS data, p.papel, p.plastico, p.metal, p.vidro, p.criado_em, u.nome
      FROM pesagens p JOIN usuarios u ON u.id = p.usuario_id
-     WHERE to_char(p.data,'YYYY-MM') = $1 AND NOT p.cancelada ORDER BY p.data DESC, p.id DESC`,
+     WHERE to_char(p.data,'YYYY-MM') = $1::text AND NOT p.cancelada ORDER BY p.data DESC, p.id DESC`,
     [mes],
   );
   const totais = Object.fromEntries(MATERIAIS.map(({ chave }) => [chave, registros.reduce((s, r) => s + Number(r[chave]), 0)]));

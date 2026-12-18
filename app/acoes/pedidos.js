@@ -85,7 +85,7 @@ export async function salvarItensPedido(pedidoId, form) {
       // Um preço novo vira o "último preço" do item e entra no histórico.
       if (it.item_id && situacao === 'comprado' && preco && Number(preco) !== Number(it.preco_pago)) {
         await t.query('UPDATE itens SET ultimo_preco=$1, fornecedor=COALESCE($2, fornecedor) WHERE id=$3', [preco, fornecedor, it.item_id]);
-        await t.query("INSERT INTO precos (item_id, data, preco, origem) VALUES ($1,$2,$3,'pedido ' || $4)", [it.item_id, hoje(), preco, String(pedidoId)]);
+        await t.query("INSERT INTO precos (item_id, data, preco, origem) VALUES ($1,$2,$3,'pedido ' || $4::text)", [it.item_id, hoje(), preco, String(pedidoId)]);
       }
     }
     await t.query('UPDATE pedidos SET atualizado_em = now() WHERE id = $1', [pedidoId]);
@@ -102,7 +102,7 @@ export async function mudarStatus(pedidoId, status, form) {
   if (status === 'cancelado' && !motivo) return;
   await tx(async (t) => {
     await t.query(
-      `UPDATE pedidos SET status=$1, atualizado_em=now(), recebido_em = CASE WHEN $1='recebido' THEN $3::date ELSE recebido_em END WHERE id=$2`,
+      `UPDATE pedidos SET status=$1, atualizado_em=now(), recebido_em = CASE WHEN $1::text='recebido' THEN $3::date ELSE recebido_em END WHERE id=$2`,
       [status, pedidoId, hoje()],
     );
     await t.query('INSERT INTO pedido_eventos (pedido_id, usuario_id, acao, detalhe) VALUES ($1,$2,$3,$4)', [

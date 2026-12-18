@@ -39,7 +39,7 @@ export default async function Catalogo({ searchParams }) {
   const cat = CATEGORIAS[sp.cat] ? sp.cat : 'limpeza';
   const itens = await query(
     `SELECT i.*, (SELECT count(*)::int FROM pedido_itens pi WHERE pi.item_id = i.id) AS vezes
-     FROM itens i WHERE i.categoria = $1 ORDER BY i.ativo DESC, i.ordem, i.nome`,
+     FROM itens i WHERE i.categoria = $1::text ORDER BY i.ativo DESC, i.ordem, i.nome`,
     [cat],
   );
   const precos = itens.length

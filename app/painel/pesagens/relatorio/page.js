@@ -13,11 +13,11 @@ export default async function Relatorio({ searchParams }) {
   const registros = await query(
     `SELECT p.*, to_char(p.data,'YYYY-MM-DD') AS dia, u.nome
      FROM pesagens p JOIN usuarios u ON u.id = p.usuario_id
-     WHERE to_char(p.data,'YYYY-MM') = $1 AND NOT p.cancelada ORDER BY p.data, p.id`,
+     WHERE to_char(p.data,'YYYY-MM') = $1::text AND NOT p.cancelada ORDER BY p.data, p.id`,
     [mes],
   );
   const totais = Object.fromEntries(MATERIAIS.map(({ chave }) => [chave, registros.reduce((s, r) => s + Number(r[chave]), 0)]));
-  const anuladas = (await query(`SELECT count(*)::int AS n FROM pesagens WHERE to_char(data,'YYYY-MM') = $1 AND cancelada`, [mes]))[0].n;
+  const anuladas = (await query(`SELECT count(*)::int AS n FROM pesagens WHERE to_char(data,'YYYY-MM') = $1::text AND cancelada`, [mes]))[0].n;
 
   return (
     <main className="pagina">

@@ -16,29 +16,48 @@ function QuadroAssinatura({ onChange, limparSinal }) {
   const ultimo = useRef(null);
   const tracos = useRef(0);
 
-  function ajustar() {
+  // Ajusta o tamanho interno do canvas à tela. Ao mudar de tamanho (girar o tablet, barra de rolagem),
+  // copia o que já foi desenhado para não apagar a assinatura.
+  function ajustar(limpar) {
     const c = canvas.current;
     const r = c.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    c.width = Math.round(r.width * dpr);
-    c.height = Math.round(r.height * dpr);
+    const w = Math.round(r.width * dpr);
+    const h = Math.round(r.height * dpr);
+    if (!limpar && c.width === w && c.height === h) return;
+    let copia = null;
+    if (!limpar && tracos.current > 0 && c.width && c.height) {
+      copia = document.createElement('canvas');
+      copia.width = c.width;
+      copia.height = c.height;
+      copia.getContext('2d').drawImage(c, 0, 0);
+    }
+    c.width = w;
+    c.height = h;
     const ctx = c.getContext('2d');
-    ctx.scale(dpr, dpr);
+    if (copia) ctx.drawImage(copia, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 2.6;
     ctx.strokeStyle = '#15284a';
-    tracos.current = 0;
-    onChange(null);
+    if (limpar) {
+      tracos.current = 0;
+      onChange(null);
+    }
   }
 
   useEffect(() => {
-    ajustar();
-    const obs = new ResizeObserver(() => ajustar());
+    ajustar(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [limparSinal]);
+
+  useEffect(() => {
+    const obs = new ResizeObserver(() => ajustar(false));
     obs.observe(canvas.current);
     return () => obs.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [limparSinal]);
+  }, []);
 
   function ponto(e) {
     const r = canvas.current.getBoundingClientRect();
