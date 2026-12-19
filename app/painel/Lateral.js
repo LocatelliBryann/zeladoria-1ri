@@ -13,7 +13,7 @@ export default function Lateral({ papel, novos }) {
   const admin = [
     { href: '/painel/usuarios', nome: 'Usuários' },
     { href: '/painel/config', nome: 'Configurações' },
-    { href: '/app', nome: 'Tela das zeladoras' },
+    { href: '/app', nome: 'Tela dos serviços gerais' },
   ];
   const item = (l) => (
     <Link key={l.href} href={l.href} aria-current={atual.startsWith(l.href) ? 'page' : undefined}>

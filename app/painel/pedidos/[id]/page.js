@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { query, one } from '@/lib/db';
-import { SITUACAO_ITEM, STATUS_PEDIDO, dataBR, dataHoraBR, num, reais } from '@/lib/formato';
+import { SITUACAO_ITEM, STATUS_PEDIDO, dataBR, dataHoraBR, num, reais, unidadeTexto } from '@/lib/formato';
 import { adicionarAoCatalogo, mudarStatus, salvarItensPedido } from '../../../acoes/pedidos';
 import { BotaoEnviar } from '../../../componentes/Formulario';
 
@@ -21,8 +21,8 @@ export default async function PedidoDetalhe({ params }) {
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
   const pedido = await one(
-    `SELECT p.*, to_char(p.recebido_em,'YYYY-MM-DD') AS recebido, u.nome AS solicitante
-     FROM pedidos p JOIN usuarios u ON u.id = p.usuario_id WHERE p.id = $1`,
+    `SELECT p.*, to_char(p.recebido_em,'YYYY-MM-DD') AS recebido, u.nome AS solicitante, r.nome AS recebeu
+     FROM pedidos p JOIN usuarios u ON u.id = p.usuario_id LEFT JOIN usuarios r ON r.id = p.recebido_por WHERE p.id = $1`,
     [id],
   );
   if (!pedido) notFound();
@@ -50,7 +50,7 @@ export default async function PedidoDetalhe({ params }) {
           <h1>Pedido nº {pedido.id} <span className={`selo ${pedido.status}`} style={{ fontSize: 16, verticalAlign: 'middle' }}>{STATUS_PEDIDO[pedido.status]}</span></h1>
           <p className="suave" style={{ marginTop: 6 }}>
             Enviado por {pedido.solicitante} em {dataHoraBR(pedido.criado_em)}
-            {pedido.recebido ? `. Recebido em ${dataBR(pedido.recebido)}.` : ''}
+            {pedido.recebido ? `. Recebido em ${dataBR(pedido.recebido)}${pedido.recebeu ? ` por ${pedido.recebeu}` : ''}.` : ''}
           </p>
         </div>
         {proximo && (
@@ -61,6 +61,7 @@ export default async function PedidoDetalhe({ params }) {
       </div>
 
       {pedido.observacao && <p className="aviso atencao" style={{ marginBottom: 20 }}>Recado: {pedido.observacao}</p>}
+      {pedido.recebido_obs && <p className="aviso erro" style={{ marginBottom: 20 }}>Chegou faltando: {pedido.recebido_obs}</p>}
 
       <div className="duas-colunas">
         <div>
@@ -80,7 +81,7 @@ export default async function PedidoDetalhe({ params }) {
                         {i.observacao && <span className="suave pequeno" style={{ display: 'block' }}>{i.observacao}</span>}
                         {i.ultimo_preco && <span className="suave pequeno" style={{ display: 'block' }}>Último preço: {reais(i.ultimo_preco)}</span>}
                       </td>
-                      <td className="dir num" style={{ whiteSpace: 'nowrap' }}><b>{num(i.quantidade)}</b> {i.unidade}</td>
+                      <td className="dir num" style={{ whiteSpace: 'nowrap' }}><b>{num(i.quantidade)}</b> {unidadeTexto(i.quantidade, i.unidade)}</td>
                       <td>
                         <select name={`situacao_${i.id}`} defaultValue={i.situacao} className="campo" style={{ minWidth: 140 }} disabled={!aberto} aria-label={`Situação de ${i.nome}`}>
                           {Object.entries(SITUACAO_ITEM).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -111,7 +112,7 @@ export default async function PedidoDetalhe({ params }) {
           {livres.length > 0 && (
             <section className="secao" style={{ marginTop: 20 }}>
               <h2 style={{ marginBottom: 8 }}>Itens fora da lista</h2>
-              <p className="suave" style={{ marginBottom: 12 }}>Se for um item que vai se repetir, coloque no catálogo para as zeladoras encontrarem da próxima vez.</p>
+              <p className="suave" style={{ marginBottom: 12 }}>Se for um item que vai se repetir, coloque no catálogo para a equipe dos serviços gerais encontrar da próxima vez.</p>
               {livres.map((i) => (
                 <form key={i.id} action={adicionarAoCatalogo.bind(null, i.id)} className="linha" style={{ padding: '8px 0' }}>
                   <b style={{ minWidth: 220 }}>{i.nome}</b>

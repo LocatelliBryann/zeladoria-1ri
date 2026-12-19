@@ -1,18 +1,27 @@
 'use server';
-import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { exigirUsuario } from '@/lib/auth';
 import { one, query, tx } from '@/lib/db';
-import { destinatariosCompras, enviarEmail, htmlPedido } from '@/lib/email';
-import { STATUS_PEDIDO, hoje, lerNumero } from '@/lib/formato';
+import { avisarCompras, urlBase } from '@/lib/avisos';
+import { htmlPedido } from '@/lib/email';
+import { STATUS_PEDIDO, hoje, lerNumero, quantidadeTexto } from '@/lib/formato';
 
 const limpa = (s, max = 300) => String(s ?? '').trim().slice(0, max) || null;
 
-async function urlBase() {
-  const h = await headers();
-  const host = h.get('x-forwarded-host') || h.get('host');
-  const proto = h.get('x-forwarded-proto') || 'https';
-  return `${proto}://${host}`;
+async function registrarAvisos(pedidoId, avisos) {
+  const partes = [];
+  if (avisos.email.ok) partes.push('e-mail');
+  if (avisos.chat.ok) partes.push('Rocket.Chat');
+  const falhas = [
+    !avisos.email.ok && avisos.email.motivo !== 'SMTP não configurado' && `e-mail: ${avisos.email.motivo}`,
+    !avisos.chat.ok && avisos.chat.motivo !== 'Rocket.Chat não configurado' && `Rocket.Chat: ${avisos.chat.motivo}`,
+  ].filter(Boolean);
+  if (partes.length) {
+    await query('INSERT INTO pedido_eventos (pedido_id, acao) VALUES ($1,$2)', [pedidoId, `Compras avisado por ${partes.join(' e ')}`]);
+  }
+  if (falhas.length) {
+    await query("INSERT INTO pedido_eventos (pedido_id, acao, detalhe) VALUES ($1,'Aviso não enviado',$2)", [pedidoId, falhas.join('; ')]);
+  }
 }
 
 // Recebe o carrinho montado no tablet: [{ itemId, quantidade, observacao }] e itens livres [{ nome, quantidade, unidade, observacao }]
@@ -55,17 +64,14 @@ export async function enviarPedido(payload) {
     return p;
   });
 
-  const envio = await enviarEmail({
-    para: await destinatariosCompras(),
+  const link = `${await urlBase()}/painel/pedidos/${pedido.id}`;
+  const resumo = itens.map((i) => `• ${i.nome}: ${quantidadeTexto(i.quantidade, i.unidade)}${i.fora_do_catalogo ? ' (fora da lista)' : ''}${i.observacao ? ` _${i.observacao}_` : ''}`);
+  await registrarAvisos(pedido.id, await avisarCompras({
     assunto: `Pedido de materiais nº ${pedido.id} — ${usuario.nome}`,
-    html: htmlPedido({ pedido, itens, solicitante: usuario.nome, link: `${await urlBase()}/painel/pedidos/${pedido.id}` }),
-    texto: `Pedido nº ${pedido.id} enviado por ${usuario.nome}:\n${itens.map((i) => `- ${i.nome}: ${i.quantidade} ${i.unidade}${i.observacao ? ` (${i.observacao})` : ''}`).join('\n')}`,
-  });
-  await query('INSERT INTO pedido_eventos (pedido_id, acao, detalhe) VALUES ($1,$2,$3)', [
-    pedido.id,
-    envio.ok ? 'E-mail enviado para compras' : 'E-mail não enviado',
-    envio.ok ? null : envio.motivo,
-  ]);
+    html: htmlPedido({ pedido, itens, solicitante: usuario.nome, link }),
+    texto: `Pedido nº ${pedido.id} enviado por ${usuario.nome}:\n${resumo.join('\n')}${observacao ? `\nRecado: ${observacao}` : ''}\n${link}`,
+    rocket: `*Pedido de materiais nº ${pedido.id}* de ${usuario.nome}\n${resumo.join('\n')}${observacao ? `\n> ${observacao}` : ''}\n[Abrir no painel](${link})`,
+  }));
   revalidatePath('/painel/pedidos');
   return { ok: true, id: pedido.id };
 }
@@ -127,4 +133,56 @@ export async function adicionarAoCatalogo(pedidoItemId, form) {
   });
   revalidatePath(`/painel/pedidos/${pi.pedido_id}`);
   revalidatePath('/painel/catalogo');
+}
+
+// A zeladora que recebeu a entrega confirma pelo tablet. Vale para qualquer pedido em compra ou comprado.
+export async function confirmarRecebimento(pedidoId, form) {
+  const usuario = await exigirUsuario('zeladora', 'admin');
+  const faltou = String(form.get('tipo') || '') === 'faltou';
+  const obs = limpa(form.get('obs'), 400);
+  if (faltou && !obs) return;
+  const pedido = await one('SELECT id, status FROM pedidos WHERE id = $1', [pedidoId]);
+  if (!pedido || !['em_compra', 'comprado'].includes(pedido.status)) return;
+  await tx(async (t) => {
+    await t.query(
+      `UPDATE pedidos SET status='recebido', recebido_em=$1::date, recebido_por=$2, recebido_obs=$3, atualizado_em=now() WHERE id=$4`,
+      [hoje(), usuario.id, faltou ? obs : null, pedidoId],
+    );
+    // "Chegou tudo" dá como comprados os itens que compras não chegou a marcar.
+    if (!faltou) await t.query("UPDATE pedido_itens SET situacao='comprado' WHERE pedido_id=$1 AND situacao='pendente'", [pedidoId]);
+    await t.query('INSERT INTO pedido_eventos (pedido_id, usuario_id, acao, detalhe) VALUES ($1,$2,$3,$4)', [
+      pedidoId, usuario.id, faltou ? `Recebido com falta, por ${usuario.nome}` : `Recebido por ${usuario.nome}`, faltou ? obs : null,
+    ]);
+  });
+  if (faltou) {
+    const link = `${await urlBase()}/painel/pedidos/${pedidoId}`;
+    await registrarAvisos(pedidoId, await avisarCompras({
+      assunto: `Pedido nº ${pedidoId} chegou faltando itens`,
+      texto: `${usuario.nome} recebeu o pedido nº ${pedidoId}, mas faltou: ${obs}\n${link}`,
+      rocket: `*Pedido nº ${pedidoId} chegou faltando itens*\n${usuario.nome} avisou: ${obs}\n[Abrir no painel](${link})`,
+    }));
+  }
+  revalidatePath('/app');
+  revalidatePath('/app/pedidos');
+  revalidatePath('/painel/pedidos');
+}
+
+// Quem pediu pode cancelar enquanto compras ainda não começou a comprar.
+export async function cancelarMeuPedido(pedidoId) {
+  const usuario = await exigirUsuario('zeladora', 'admin');
+  const pedido = await one('SELECT id, status, usuario_id FROM pedidos WHERE id = $1', [pedidoId]);
+  if (!pedido || pedido.status !== 'enviado' || (pedido.usuario_id !== usuario.id && usuario.papel !== 'admin')) return;
+  await tx(async (t) => {
+    await t.query("UPDATE pedidos SET status='cancelado', atualizado_em=now() WHERE id=$1", [pedidoId]);
+    await t.query("INSERT INTO pedido_eventos (pedido_id, usuario_id, acao) VALUES ($1,$2,'Cancelado por quem pediu')", [pedidoId, usuario.id]);
+  });
+  const link = `${await urlBase()}/painel/pedidos/${pedidoId}`;
+  await registrarAvisos(pedidoId, await avisarCompras({
+    assunto: `Pedido nº ${pedidoId} cancelado`,
+    texto: `${usuario.nome} cancelou o pedido nº ${pedidoId}.\n${link}`,
+    rocket: `Pedido nº ${pedidoId} foi *cancelado* por ${usuario.nome}. Não precisa comprar.\n[Abrir no painel](${link})`,
+  }));
+  revalidatePath('/app');
+  revalidatePath('/app/pedidos');
+  revalidatePath('/painel/pedidos');
 }

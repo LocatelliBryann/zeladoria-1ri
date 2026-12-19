@@ -4,10 +4,10 @@ import './globals.css';
 import RegistrarSW from './RegistrarSW';
 
 export const metadata = {
-  title: { default: 'Zeladoria · 1º RI Joinville', template: '%s · Zeladoria 1º RI' },
+  title: { default: 'Serviços Gerais · 1º RI Joinville', template: '%s · Serviços Gerais 1º RI' },
   description: 'Pedidos de materiais e pesagem de recicláveis do 1º Registro de Imóveis de Joinville.',
   icons: { icon: '/icons/favicon-48.png', apple: '/icons/apple-180.png' },
-  appleWebApp: { capable: true, title: 'Zeladoria', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Serviços Gerais', statusBarStyle: 'default' },
   robots: { index: false, follow: false },
 };
 

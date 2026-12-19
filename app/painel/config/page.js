@@ -1,7 +1,10 @@
 import { exigirUsuario } from '@/lib/auth';
 import { query } from '@/lib/db';
 import { emailConfigurado } from '@/lib/email';
-import { emailTeste, salvarConfig } from '../../acoes/admin';
+import { backupAgora, emailTeste, salvarConfig, salvarRocket } from '../../acoes/admin';
+import { webhookRocket } from '@/lib/avisos';
+import { backupConfigurado, listarBackups } from '@/lib/backup';
+import { dataHoraBR } from '@/lib/formato';
 import { BotaoEnviar, FormAcao } from '../../componentes/Formulario';
 
 export const metadata = { title: 'Configurações' };
@@ -11,6 +14,10 @@ export default async function Config() {
   await exigirUsuario('admin');
   const cfg = Object.fromEntries((await query('SELECT chave, valor FROM config')).map((c) => [c.chave, c.valor]));
   const smtp = emailConfigurado();
+  const rocket = await webhookRocket();
+  const rocketPorAmbiente = Boolean(process.env.ROCKETCHAT_WEBHOOK_URL);
+  const blob = backupConfigurado();
+  const backups = blob ? await listarBackups().catch(() => []) : [];
 
   return (
     <main className="pagina">
@@ -39,6 +46,56 @@ export default async function Config() {
         </section>
         <div><BotaoEnviar>Salvar configurações</BotaoEnviar></div>
       </FormAcao>
+
+      <section className="secao pilha" style={{ marginTop: 20 }}>
+        <h2>Aviso pelo Rocket.Chat</h2>
+        <p className="suave">
+          Cada pedido novo, pedido cancelado ou entrega com falta vira uma mensagem no Rocket.Chat, enviada pelo usuário robô
+          do webhook de entrada. No Rocket: Administração, Integrações, Nova integração, Webhook de entrada.
+        </p>
+        {rocketPorAmbiente ? (
+          <p className="aviso sucesso">Configurado pela variável ROCKETCHAT_WEBHOOK_URL na Vercel.</p>
+        ) : (
+          <FormAcao acao={salvarRocket}>
+            {rocket && <p className="aviso sucesso">Integração ativa. Para trocar, cole outra URL.</p>}
+            <div>
+              <label className="rotulo" htmlFor="rocket">URL do webhook</label>
+              <input id="rocket" name="url" type="url" className="campo" placeholder="https://chat.exemplo.com.br/hooks/..." autoComplete="off" />
+            </div>
+            <div className="linha">
+              <BotaoEnviar pendente="Testando…">Testar e salvar</BotaoEnviar>
+              {rocket && <button type="submit" name="acao" value="remover" className="botao perigo" formNoValidate>Remover integração</button>}
+            </div>
+          </FormAcao>
+        )}
+      </section>
+
+      <section className="secao pilha" style={{ marginTop: 20 }}>
+        <h2>Cópias de segurança</h2>
+        {!blob ? (
+          <p className="aviso atencao">O armazenamento das cópias ainda não está ligado. Conecte um Blob privado ao projeto na Vercel.</p>
+        ) : (
+          <>
+            <p className="suave">Uma cópia completa do banco é feita toda semana, automaticamente. Ficam guardadas as 12 mais recentes.</p>
+            {backups.length > 0 ? (
+              <ul className="lista-simples">
+                {backups.map((b) => {
+                  const arquivo = b.pathname.replace('backups/', '');
+                  return (
+                    <li key={b.pathname}>
+                      <span>{arquivo} <span className="suave pequeno">{dataHoraBR(b.uploadedAt)}, {Math.ceil(b.size / 1024)} KB</span></span>
+                      <a className="botao claro mini" href={`/painel/backup/${arquivo}`}>Baixar</a>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="suave">Nenhuma cópia ainda. A primeira sai na próxima madrugada, ou agora pelo botão abaixo.</p>}
+            <FormAcao acao={backupAgora}>
+              <div><BotaoEnviar className="botao claro" pendente="Gerando cópia…">Fazer uma cópia agora</BotaoEnviar></div>
+            </FormAcao>
+          </>
+        )}
+      </section>
 
       {smtp && (
         <section className="secao" style={{ marginTop: 20 }}>

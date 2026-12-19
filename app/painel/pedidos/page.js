@@ -43,7 +43,7 @@ export default async function Pedidos({ searchParams }) {
         ))}
       </nav>
       {pedidos.length === 0 ? (
-        <p className="secao">Nenhum pedido aqui. Quando uma zeladora enviar um pedido, ele aparece nesta lista e chega por e-mail.</p>
+        <p className="secao">Nenhum pedido aqui. Quando alguém dos serviços gerais enviar um pedido, ele aparece nesta lista e chega por e-mail.</p>
       ) : (
         <div className="tabela-wrap">
           <table className="tabela">

@@ -1,4 +1,4 @@
-/* Zeladoria 1º RI — azul e dourado da marca do cartório, tipografia de alta legibilidade
+/* Serviços Gerais 1º RI — azul e dourado da marca do cartório, tipografia de alta legibilidade
    e as cores da coleta seletiva (CONAMA 275) como única nota de cor forte. */
 :root {
   --ink: #15284a;
@@ -163,8 +163,8 @@ textarea.campo { min-height: 80px; resize: vertical; }
 .acao.pesar .barras span { flex: 1; }
 .ultimo { margin-top: 28px; }
 .lista-simples { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); }
-.lista-simples li { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 20px; }
-.lista-simples li + li { border-top: 1px solid var(--line-2); }
+.lista-simples > li { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 20px; }
+.lista-simples > li + li { border-top: 1px solid var(--line-2); }
 @media (max-width: 860px) {
   .acoes { grid-template-columns: 1fr; }
   .acao.pedir { grid-row: auto; }
@@ -351,3 +351,23 @@ details.edicao[open] { background: #f7f9fc; }
 @media (max-width: 760px) { .catalogo .cat-linha { grid-template-columns: minmax(0, 1fr) auto; } .catalogo .cat-linha > :nth-child(n+2):not(:last-child) { display: none; } }
 .usuarios .cat-linha { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 140px 90px 90px 90px; }
 .grade-form > .aviso { grid-column: 1 / -1; }
+
+/* Etapas do pedido */
+.etapas { list-style: none; margin: 4px 0 0; padding: 0; display: flex; gap: 0; }
+.etapas li { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; color: var(--mute); font-weight: 700; text-align: center; }
+.etapas li::before { content: ''; position: absolute; top: 13px; left: -50%; right: 50%; height: 4px; background: var(--line); z-index: 0; }
+.etapas li:first-child::before { display: none; }
+.etapas li.feita::before, .etapas li.atual::before { background: var(--ok); }
+.etapas .ponto { position: relative; z-index: 1; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); background: var(--surface); display: grid; place-items: center; color: #fff; font-size: 16px; }
+.etapas li.feita { color: var(--ok); }
+.etapas li.feita .ponto { background: var(--ok); border-color: var(--ok); }
+.etapas li.atual { color: var(--ink); }
+.etapas li.atual .ponto { border-color: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+.etapas-cancelado { font-weight: 700; color: var(--bad); }
+.recebimento { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.recebimento details { flex: 1; min-width: 260px; }
+.recebimento summary { list-style: none; }
+.recebimento summary::-webkit-details-marker { display: none; }
+.chegou { border-color: var(--ok); }
+.nao-tinha { display: block; font-size: 14px; color: var(--bad); }
+.sair-discreto { margin-top: 40px; text-align: center; }

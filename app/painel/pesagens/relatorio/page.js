@@ -74,7 +74,7 @@ export default async function Relatorio({ searchParams }) {
         <div className="rodape">
           <p>Revisado em: {cfg.form_revisado_em}</p>
           <p style={{ marginTop: 6 }}>
-            Registro eletrônico. Cada linha foi assinada no tablet da zeladoria pela pessoa indicada, que estava identificada por usuário e senha.
+            Registro eletrônico. Cada linha foi assinada no tablet dos serviços gerais pela pessoa indicada, que estava identificada por usuário e senha.
             O sistema guarda a data e a hora do registro e um código de integridade (SHA-256) de cada linha; registros assinados não podem ser editados.
             {anuladas > 0 && ` ${anuladas} ${anuladas === 1 ? 'registro anulado não aparece' : 'registros anulados não aparecem'} nesta folha e ${anuladas === 1 ? 'continua' : 'continuam'} no histórico do sistema.`}
           </p>

@@ -10,7 +10,7 @@ export default async function LayoutPainel({ children }) {
   const { n } = await one("SELECT count(*)::int AS n FROM pedidos WHERE status = 'enviado'");
   return (
     <>
-      <Topo usuario={usuario} href="/painel" titulo="Painel da zeladoria" />
+      <Topo usuario={usuario} href="/painel" titulo="Painel dos serviços gerais" />
       <div className="painel">
         <Lateral papel={usuario.papel} novos={n} />
         <div>{children}</div>

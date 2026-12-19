@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { COOKIE, lerSessao } from './lib/session';
 
-const PUBLICAS = ['/login', '/setup'];
+// /api/cron é protegido pelo CRON_SECRET, não pela sessão.
+const PUBLICAS = ['/login', '/setup', '/api/cron'];
 
 export async function middleware(req) {
   const { pathname } = req.nextUrl;

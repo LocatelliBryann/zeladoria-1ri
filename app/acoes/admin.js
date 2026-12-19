@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache';
 import { exigirUsuario } from '@/lib/auth';
 import { abrirSessao } from '@/lib/cookie-sessao';
 import { one, query } from '@/lib/db';
+import { enviarRocket, webhookValido } from '@/lib/avisos';
+import { backupConfigurado, gerarBackup } from '@/lib/backup';
 import { destinatariosCompras, enviarEmail } from '@/lib/email';
 import { UNIDADES, lerNumero } from '@/lib/formato';
 
@@ -143,9 +145,38 @@ export async function emailTeste() {
   const para = await destinatariosCompras();
   const r = await enviarEmail({
     para,
-    assunto: 'Teste do sistema da zeladoria',
+    assunto: 'Teste do sistema dos serviços gerais',
     html: `<p>Este é um e-mail de teste enviado por ${usuario.nome}. Se ele chegou, os pedidos vão chegar também.</p>`,
     texto: `E-mail de teste enviado por ${usuario.nome}.`,
   });
   return r.ok ? { ok: `E-mail de teste enviado para ${para.join(', ')}.` } : { erro: `Não foi possível enviar: ${r.motivo}.` };
+}
+
+// ---------- Rocket.Chat ----------
+
+export async function salvarRocket(_estado, form) {
+  await exigirUsuario('admin');
+  const acao = String(form.get('acao') || 'salvar');
+  if (acao === 'remover') {
+    await query("DELETE FROM config WHERE chave = 'rocket_webhook'");
+    revalidatePath('/painel/config');
+    return { ok: 'Integração com o Rocket.Chat removida.' };
+  }
+  const url = String(form.get('url') || '').trim();
+  if (!webhookValido(url)) return { erro: 'Cole a URL completa do webhook de entrada (ela tem /hooks/ no meio).' };
+  const teste = await enviarRocket('Integração dos Serviços Gerais 1º RI configurada. Os próximos pedidos chegam por aqui.', url);
+  if (!teste.ok) return { erro: `O Rocket.Chat não aceitou a mensagem: ${teste.motivo}. Nada foi salvo.` };
+  await query("INSERT INTO config (chave, valor) VALUES ('rocket_webhook',$1) ON CONFLICT (chave) DO UPDATE SET valor = EXCLUDED.valor", [url]);
+  revalidatePath('/painel/config');
+  return { ok: 'Salvo. Uma mensagem de teste foi enviada pelo Rocket.Chat.' };
+}
+
+// ---------- Cópias de segurança ----------
+
+export async function backupAgora() {
+  await exigirUsuario('admin');
+  if (!backupConfigurado()) return { erro: 'O armazenamento de cópias (Vercel Blob) ainda não está ligado ao projeto.' };
+  const r = await gerarBackup();
+  revalidatePath('/painel/config');
+  return { ok: `Cópia criada: ${r.nome.replace('backups/', '')} (${Math.ceil(r.bytes / 1024)} KB).` };
 }

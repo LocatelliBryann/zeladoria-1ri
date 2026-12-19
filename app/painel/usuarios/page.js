@@ -21,7 +21,7 @@ export default async function Usuarios() {
       <div className="cabecalho">
         <div>
           <h1>Usuários</h1>
-          <p className="suave" style={{ marginTop: 6 }}>Cada zeladora tem o próprio usuário. Assim todo pedido e toda pesagem ficam com o nome de quem fez.</p>
+          <p className="suave" style={{ marginTop: 6 }}>Cada pessoa dos serviços gerais tem o próprio usuário. Assim todo pedido e toda pesagem ficam com o nome de quem fez.</p>
         </div>
       </div>
 

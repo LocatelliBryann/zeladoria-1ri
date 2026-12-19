@@ -2,6 +2,20 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.2.0] - 2026-12-19
+### Adicionado
+- Confirmação da entrega no tablet: "Chegou tudo" ou "Chegou faltando algo", com o que faltou e o nome de quem recebeu.
+- Etapas do pedido (enviado, em compra, comprado, chegou) na tela inicial e em Meus pedidos.
+- Explicação para itens marcados como "Não tinha".
+- Cancelamento do próprio pedido enquanto ele ainda não entrou em compra.
+- Aviso para compras pelo Rocket.Chat (webhook de entrada), configurado e testado em Configurações.
+- Rotina diária (Vercel Cron) que mantém o banco ativo e faz uma cópia semanal no Vercel Blob, com download no painel e script de restauração.
+
+### Alterado
+- O app passa a se chamar Serviços Gerais.
+- Unidades no plural ("2 rolos", "3 caixas").
+- No tablet, o botão Sair virou um link discreto "Trocar de usuário" no fim da tela inicial.
+
 ## [1.1.0] - 2026-12-18
 ### Adicionado
 - Exportação dos pedidos do mês para Excel, no modelo das planilhas de compras, com a lista detalhada em outra aba.

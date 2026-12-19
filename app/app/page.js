@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { exigirUsuario } from '@/lib/auth';
 import { query } from '@/lib/db';
-import { FUSO, STATUS_PEDIDO, dataHoraBR } from '@/lib/formato';
+import { FUSO, dataHoraBR } from '@/lib/formato';
+import { sair } from '../acoes/auth';
+import Etapas from '../componentes/Etapas';
+import Recebimento from '../componentes/Recebimento';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +15,14 @@ function saudacao() {
 
 export default async function InicioZeladora() {
   const usuario = await exigirUsuario('zeladora', 'admin');
-  const pedidos = await query(
+  // Pedidos de qualquer zeladora que podem estar chegando: quem estiver no cartório confirma.
+  const aReceber = await query(
+    `SELECT p.id, p.status, p.criado_em, u.nome AS solicitante, count(i.id)::int AS itens,
+            string_agg(i.nome, ', ' ORDER BY i.id) AS resumo
+     FROM pedidos p JOIN usuarios u ON u.id = p.usuario_id JOIN pedido_itens i ON i.pedido_id = p.id
+     WHERE p.status IN ('em_compra','comprado') GROUP BY p.id, u.nome ORDER BY p.id`,
+  );
+  const meus = await query(
     `SELECT p.id, p.status, p.criado_em, count(i.id)::int AS itens
      FROM pedidos p JOIN pedido_itens i ON i.pedido_id = p.id
      WHERE p.usuario_id = $1 GROUP BY p.id ORDER BY p.id DESC LIMIT 3`,
@@ -23,6 +33,25 @@ export default async function InicioZeladora() {
   return (
     <main className="pagina">
       <h1 style={{ marginBottom: 24 }}>{saudacao()}, {primeiroNome}</h1>
+
+      {aReceber.length > 0 && (
+        <section style={{ marginBottom: 28 }}>
+          <h2 style={{ marginBottom: 12 }}>A entrega chegou?</h2>
+          <div className="pilha">
+            {aReceber.map((p) => (
+              <article key={p.id} className="secao chegou pilha" style={{ '--gap': '14px' }}>
+                <div>
+                  <b>Pedido nº {p.id}</b> <span className="suave">de {p.solicitante}, {p.itens} {p.itens === 1 ? 'item' : 'itens'}</span>
+                  <p className="suave pequeno" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.resumo}</p>
+                </div>
+                <Etapas status={p.status} />
+                <Recebimento pedidoId={p.id} />
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="acoes">
         <Link href="/app/pedido" className="acao pedir">
           <svg className="icone" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -45,18 +74,24 @@ export default async function InicioZeladora() {
         </Link>
       </div>
 
-      {pedidos.length > 0 && (
+      {meus.length > 0 && (
         <section className="ultimo">
-          <h2 style={{ marginBottom: 12 }}>Últimos pedidos</h2>
+          <h2 style={{ marginBottom: 12 }}>Seus últimos pedidos</h2>
           <ul className="lista-simples">
-            {pedidos.map((p) => (
-              <li key={p.id}>
+            {meus.map((p) => (
+              <li key={p.id} style={{ flexWrap: 'wrap' }}>
                 <span><b>Pedido nº {p.id}</b> <span className="suave">{p.itens} {p.itens === 1 ? 'item' : 'itens'}, {dataHoraBR(p.criado_em)}</span></span>
-                <span className={`selo ${p.status}`}>{STATUS_PEDIDO[p.status]}</span>
+                <div style={{ flex: '1 1 380px', maxWidth: 480 }}><Etapas status={p.status} /></div>
               </li>
             ))}
           </ul>
         </section>
+      )}
+
+      {usuario.papel === 'zeladora' && (
+        <form action={sair} className="sair-discreto">
+          <button type="submit" className="botao texto suave">Não é {primeiroNome}? Trocar de usuário</button>
+        </form>
       )}
     </main>
   );

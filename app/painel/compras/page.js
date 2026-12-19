@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { query } from '@/lib/db';
-import { CATEGORIAS, dataBR, hoje, num, reais } from '@/lib/formato';
+import { CATEGORIAS, dataBR, hoje, num, reais, unidadeTexto } from '@/lib/formato';
 import Imprimir from '../Imprimir';
 
 export const metadata = { title: 'Lista de compras' };
@@ -51,7 +51,7 @@ export default async function ListaCompras() {
                         <b>{l.nome}</b> <span className="suave pequeno">{CATEGORIAS[l.categoria] || 'Fora da lista'}</span>
                         {l.observacoes && <span className="suave pequeno" style={{ display: 'block' }}>{l.observacoes}</span>}
                       </td>
-                      <td className="dir num"><b>{num(l.quantidade)}</b> {l.unidade}</td>
+                      <td className="dir num"><b>{num(l.quantidade)}</b> {unidadeTexto(l.quantidade, l.unidade)}</td>
                       <td className="dir num">{reais(l.ultimo_preco)}</td>
                       <td>{l.pedidos.map((p, j) => <span key={p}>{j > 0 && ', '}<Link href={`/painel/pedidos/${p}`}>nº {p}</Link></span>)}</td>
                     </tr>

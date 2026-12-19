@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { PAPEIS } from '@/lib/auth';
 import { sair } from '../acoes/auth';
 
-export default function Topo({ usuario, href = '/', titulo = 'Zeladoria' }) {
+// No tablet cada zeladora tem o próprio perfil do Android, então o botão Sair só atrapalha: fica escondido para elas.
+export default function Topo({ usuario, href = '/', titulo = 'Serviços Gerais', semSair = false }) {
   return (
     <header className="topo">
       <Link href={href} className="marca">
@@ -13,9 +14,11 @@ export default function Topo({ usuario, href = '/', titulo = 'Zeladoria' }) {
         {usuario.nome}
         <small>{PAPEIS[usuario.papel]}</small>
       </div>
-      <form action={sair}>
-        <button className="botao claro mini" type="submit">Sair</button>
-      </form>
+      {!semSair && (
+        <form action={sair}>
+          <button className="botao claro mini" type="submit">Sair</button>
+        </form>
+      )}
     </header>
   );
 }

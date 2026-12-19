@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useMemo, useState, useTransition } from 'react';
 import { enviarPedido } from '../../acoes/pedidos';
+import { unidadeTexto } from '@/lib/formato';
 
 const ABAS = [
   { chave: 'limpeza', nome: 'Limpeza' },
@@ -27,7 +28,7 @@ function Contador({ valor, unidade, onChange, rotulo }) {
           aria-label={`Quantidade em ${unidade}`}
           style={{ width: 56, border: 0, textAlign: 'center', fontWeight: 700, fontSize: 19, background: 'none' }}
         />
-        <small>{unidade}</small>
+        <small>{unidadeTexto(valor, unidade)}</small>
       </label>
       <button type="button" onClick={() => onChange(valor + 1)} aria-label="Aumentar">+</button>
     </div>
@@ -189,7 +190,7 @@ export default function PedidoCliente({ itens, unidades }) {
                   <li key={i.id}>
                     <div className="linha entre">
                       <b>{i.nome}</b>
-                      <span className="num"><b>{String(i.qtd).replace('.', ',')}</b> {i.unidade}</span>
+                      <span className="num"><b>{String(i.qtd).replace('.', ',')}</b> {unidadeTexto(i.qtd, i.unidade)}</span>
                     </div>
                     <div className="obs-linha">
                       <input
@@ -208,7 +209,7 @@ export default function PedidoCliente({ itens, unidades }) {
                   <li key={`l${idx}`}>
                     <div className="linha entre">
                       <b>{l.nome} <span className="selo pendente">fora da lista</span></b>
-                      <span className="num"><b>{String(l.quantidade).replace('.', ',')}</b> {l.unidade}</span>
+                      <span className="num"><b>{String(l.quantidade).replace('.', ',')}</b> {unidadeTexto(l.quantidade, l.unidade)}</span>
                     </div>
                     <div className="obs-linha">
                       <input

@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: 'Zeladoria · 1º Registro de Imóveis de Joinville',
-    short_name: 'Zeladoria',
+    name: 'Serviços Gerais · 1º Registro de Imóveis de Joinville',
+    short_name: 'Serviços Gerais',
     description: 'Pedidos de materiais e pesagem de recicláveis.',
     start_url: '/',
     display: 'standalone',

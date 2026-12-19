@@ -32,7 +32,8 @@ export function FormAcao({ acao, children, className = 'pilha', resetar = false 
       className={className}
       onSubmit={(e) => {
         e.preventDefault();
-        const dados = new FormData(e.currentTarget);
+        // O submitter entra junto para valer o name/value do botão clicado (ex.: Remover).
+        const dados = new FormData(e.currentTarget, e.nativeEvent.submitter);
         startTransition(() => executar(dados));
       }}
     >

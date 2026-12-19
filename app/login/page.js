@@ -18,7 +18,7 @@ export default async function Login() {
       <section className="entrada-marca">
         <img src="/logo.png" alt="Registro de Imóveis do Brasil, 1º Ofício de Joinville" />
         <div>
-          <h1>Zeladoria do 1º&nbsp;RI</h1>
+          <h1>Serviços Gerais do 1º&nbsp;RI</h1>
           <p>Peça materiais de limpeza e da copa e registre a pesagem dos recicláveis, sem papel.</p>
         </div>
         <FaixaColeta />

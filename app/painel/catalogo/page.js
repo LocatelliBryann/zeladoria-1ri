@@ -56,7 +56,7 @@ export default async function Catalogo({ searchParams }) {
       <div className="cabecalho">
         <div>
           <h1>Catálogo</h1>
-          <p className="suave" style={{ marginTop: 6 }}>É a lista que as zeladoras veem no tablet. Itens desativados somem do tablet, mas ficam no histórico.</p>
+          <p className="suave" style={{ marginTop: 6 }}>É a lista que a equipe dos serviços gerais vê no tablet. Itens desativados somem do tablet, mas ficam no histórico.</p>
         </div>
       </div>
 
