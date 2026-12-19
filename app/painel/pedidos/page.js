@@ -46,22 +46,22 @@ export default async function Pedidos({ searchParams }) {
         <p className="secao">Nenhum pedido aqui. Quando alguém dos serviços gerais enviar um pedido, ele aparece nesta lista e chega por e-mail.</p>
       ) : (
         <div className="tabela-wrap">
-          <table className="tabela">
+          <table className="tabela cartoes">
             <thead><tr><th>Nº</th><th>Enviado em</th><th>Por</th><th>Itens</th><th>Status</th></tr></thead>
             <tbody>
               {pedidos.map((p) => (
                 <tr key={p.id}>
-                  <td><Link href={`/painel/pedidos/${p.id}`}><b>{p.id}</b></Link></td>
-                  <td className="num" style={{ whiteSpace: 'nowrap' }}>{dataHoraBR(p.criado_em)}</td>
-                  <td>{p.solicitante}</td>
-                  <td>
+                  <td data-rotulo="Pedido"><Link href={`/painel/pedidos/${p.id}`}><b>{p.id}</b></Link></td>
+                  <td className="num" style={{ whiteSpace: 'nowrap' }} data-rotulo="Enviado em">{dataHoraBR(p.criado_em)}</td>
+                  <td data-rotulo="Por">{p.solicitante}</td>
+                  <td className="bloco-cartao" data-rotulo="Itens">
                     <Link href={`/painel/pedidos/${p.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
                       <b>{p.itens} {p.itens === 1 ? 'item' : 'itens'}</b>
                       {p.livres > 0 && <span className="selo em_compra" style={{ marginLeft: 8 }}>{p.livres} fora da lista</span>}
                       <span className="suave pequeno" style={{ display: 'block', maxWidth: 520, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.resumo}</span>
                     </Link>
                   </td>
-                  <td><span className={`selo ${p.status}`}>{STATUS_PEDIDO[p.status]}</span></td>
+                  <td data-rotulo="Status"><span className={`selo ${p.status}`}>{STATUS_PEDIDO[p.status]}</span></td>
                 </tr>
               ))}
             </tbody>

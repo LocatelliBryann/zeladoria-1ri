@@ -2,6 +2,10 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.2.1] - 2026-12-19
+### Corrigido
+- Layout no celular: o painel não passa mais da largura da tela, as tabelas viram cartões com o nome de cada campo, a barra superior encurta o título e a tela inicial perde o espaço vazio pensado para o tablet.
+
 ## [1.2.0] - 2026-12-19
 ### Adicionado
 - Confirmação da entrega no tablet: "Chegou tudo" ou "Chegou faltando algo", com o que faltou e o nome de quem recebeu.

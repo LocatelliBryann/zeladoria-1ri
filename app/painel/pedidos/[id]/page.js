@@ -68,36 +68,36 @@ export default async function PedidoDetalhe({ params }) {
           {/* A key força o formulário a remontar com os valores salvos depois de cada envio. */}
           <form action={salvarItensPedido.bind(null, pedido.id)} key={new Date(pedido.atualizado_em).getTime()}>
             <div className="tabela-wrap">
-              <table className="tabela">
+              <table className="tabela cartoes">
                 <thead>
                   <tr><th>Item</th><th className="dir">Qtd.</th><th>Situação</th><th>Preço un. pago</th><th>Fornecedor</th></tr>
                 </thead>
                 <tbody>
                   {itens.map((i) => (
                     <tr key={i.id}>
-                      <td>
+                      <td className="titulo-cartao">
                         <b>{i.nome}</b>
                         {i.fora_do_catalogo && <span className="selo em_compra" style={{ marginLeft: 8 }}>fora da lista</span>}
                         {i.observacao && <span className="suave pequeno" style={{ display: 'block' }}>{i.observacao}</span>}
                         {i.ultimo_preco && <span className="suave pequeno" style={{ display: 'block' }}>Último preço: {reais(i.ultimo_preco)}</span>}
                       </td>
-                      <td className="dir num" style={{ whiteSpace: 'nowrap' }}><b>{num(i.quantidade)}</b> {unidadeTexto(i.quantidade, i.unidade)}</td>
-                      <td>
+                      <td className="dir num" style={{ whiteSpace: 'nowrap' }} data-rotulo="Quantidade"><b>{num(i.quantidade)}</b> {unidadeTexto(i.quantidade, i.unidade)}</td>
+                      <td data-rotulo="Situação">
                         <select name={`situacao_${i.id}`} defaultValue={i.situacao} className="campo" style={{ minWidth: 140 }} disabled={!aberto} aria-label={`Situação de ${i.nome}`}>
                           {Object.entries(SITUACAO_ITEM).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                         </select>
                       </td>
-                      <td>
+                      <td data-rotulo="Preço un. pago">
                         <input name={`preco_${i.id}`} className="campo num" inputMode="decimal" defaultValue={i.preco_pago != null ? Number(i.preco_pago).toFixed(2).replace('.', ',') : ''} placeholder="R$" style={{ width: 110 }} disabled={!aberto} aria-label={`Preço pago de ${i.nome}`} />
                       </td>
-                      <td>
+                      <td data-rotulo="Fornecedor">
                         <input name={`fornecedor_${i.id}`} className="campo" defaultValue={i.fornecedor || i.fornecedor_padrao || ''} placeholder="Ex.: Giassi" style={{ width: 150 }} disabled={!aberto} aria-label={`Fornecedor de ${i.nome}`} />
                       </td>
                     </tr>
                   ))}
                 </tbody>
                 {total > 0 && (
-                  <tfoot><tr><td colSpan={3}>Total dos itens comprados</td><td colSpan={2} className="num">{reais(total)}</td></tr></tfoot>
+                  <tfoot><tr><td colSpan={3} className="titulo-cartao">Total dos itens comprados</td><td colSpan={2} className="num">{reais(total)}</td></tr></tfoot>
                 )}
               </table>
             </div>

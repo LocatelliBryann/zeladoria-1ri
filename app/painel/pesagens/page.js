@@ -89,7 +89,7 @@ export default async function Pesagens({ searchParams }) {
         <p className="secao">Nenhuma pesagem registrada em {nomeMes(mes).toLowerCase()}.</p>
       ) : (
         <div className="tabela-wrap">
-          <table className="tabela">
+          <table className="tabela cartoes">
             <thead>
               <tr>
                 <th>Data</th>
@@ -102,19 +102,19 @@ export default async function Pesagens({ searchParams }) {
             <tbody>
               {registros.map((r) => (
                 <tr key={r.id} className={r.cancelada ? 'riscado' : undefined}>
-                  <td>{dataBR(r.dia)}</td>
-                  {MATERIAIS.map((m) => <td key={m.chave} className="dir num">{num(r[m.chave])}</td>)}
-                  <td>
+                  <td className="titulo-cartao">{dataBR(r.dia)}</td>
+                  {MATERIAIS.map((m) => <td key={m.chave} className="dir num" data-rotulo={`${m.nome} (kg)`}>{num(r[m.chave])}</td>)}
+                  <td data-rotulo="Registrado por">
                     {r.nome} <span className="suave">às {horaBR(r.criado_em)}</span>
                     {r.observacao && <span className="suave pequeno" style={{ display: 'block' }}>{r.observacao}</span>}
                   </td>
-                  <td className={r.cancelada ? 'motivo' : undefined}>
+                  <td className={r.cancelada ? 'motivo' : undefined} data-rotulo={r.cancelada ? 'Anulada' : 'Assinatura'}>
                     {r.cancelada
                       ? <span className="pequeno">Anulada por {r.cancelou} em {dataHoraBR(r.cancelada_em)}: {r.cancelada_motivo}</span>
                       : <img className="assinatura-mini" src={r.assinatura} alt={`Assinatura de ${r.nome}`} />}
                   </td>
                   {usuario.papel === 'admin' && (
-                    <td>
+                    <td className={r.cancelada ? 'vazio-cartao' : undefined}>
                       {!r.cancelada && (
                         <details>
                           <summary className="botao texto">Anular</summary>
@@ -131,9 +131,9 @@ export default async function Pesagens({ searchParams }) {
             </tbody>
             <tfoot>
               <tr>
-                <td>Total (kg)</td>
-                {MATERIAIS.map((m) => <td key={m.chave} className="dir num">{num(totais[m.chave])}</td>)}
-                <td colSpan={usuario.papel === 'admin' ? 3 : 2}>{num(Object.values(totais).reduce((a, b) => a + b, 0))} kg no mês</td>
+                <td className="titulo-cartao">Total (kg)</td>
+                {MATERIAIS.map((m) => <td key={m.chave} className="dir num" data-rotulo={`${m.nome} (kg)`}>{num(totais[m.chave])}</td>)}
+                <td colSpan={usuario.papel === 'admin' ? 3 : 2} data-rotulo="No mês">{num(Object.values(totais).reduce((a, b) => a + b, 0))} kg no mês</td>
               </tr>
             </tfoot>
           </table>

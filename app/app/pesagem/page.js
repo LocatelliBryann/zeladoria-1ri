@@ -28,7 +28,7 @@ export default async function Pesagem() {
           <p className="secao">Nenhuma pesagem registrada neste mês ainda.</p>
         ) : (
           <div className="tabela-wrap">
-            <table className="tabela">
+            <table className="tabela cartoes">
               <thead>
                 <tr>
                   <th>Data</th>
@@ -39,17 +39,17 @@ export default async function Pesagem() {
               <tbody>
                 {registros.map((r) => (
                   <tr key={r.id}>
-                    <td>{dataBR(r.data)}</td>
-                    {MATERIAIS.map((m) => <td key={m.chave} className="dir num">{num(r[m.chave])}</td>)}
-                    <td>{r.nome} <span className="suave">às {horaBR(r.criado_em)}</span></td>
+                    <td className="titulo-cartao">{dataBR(r.data)}</td>
+                    {MATERIAIS.map((m) => <td key={m.chave} className="dir num" data-rotulo={`${m.nome} (kg)`}>{num(r[m.chave])}</td>)}
+                    <td data-rotulo="Registrado por">{r.nome} <span className="suave">às {horaBR(r.criado_em)}</span></td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr>
-                  <td>Total do mês</td>
-                  {MATERIAIS.map((m) => <td key={m.chave} className="dir num">{num(totais[m.chave])}</td>)}
-                  <td />
+                  <td className="titulo-cartao">Total do mês</td>
+                  {MATERIAIS.map((m) => <td key={m.chave} className="dir num" data-rotulo={`${m.nome} (kg)`}>{num(totais[m.chave])}</td>)}
+                  <td className="vazio-cartao" />
                 </tr>
               </tfoot>
             </table>

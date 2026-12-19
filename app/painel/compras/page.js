@@ -42,18 +42,18 @@ export default async function ListaCompras() {
           {grupos.map(([fornecedor, itens]) => (
             <section key={fornecedor} className="secao fornecedor-bloco">
               <h2 style={{ marginBottom: 12 }}>{fornecedor}</h2>
-              <table className="tabela">
+              <table className="tabela cartoes">
                 <thead><tr><th>Item</th><th className="dir">Quantidade</th><th className="dir">Último preço</th><th>Pedidos</th></tr></thead>
                 <tbody>
                   {itens.map((l, k) => (
                     <tr key={k}>
-                      <td>
+                      <td className="titulo-cartao">
                         <b>{l.nome}</b> <span className="suave pequeno">{CATEGORIAS[l.categoria] || 'Fora da lista'}</span>
                         {l.observacoes && <span className="suave pequeno" style={{ display: 'block' }}>{l.observacoes}</span>}
                       </td>
-                      <td className="dir num"><b>{num(l.quantidade)}</b> {unidadeTexto(l.quantidade, l.unidade)}</td>
-                      <td className="dir num">{reais(l.ultimo_preco)}</td>
-                      <td>{l.pedidos.map((p, j) => <span key={p}>{j > 0 && ', '}<Link href={`/painel/pedidos/${p}`}>nº {p}</Link></span>)}</td>
+                      <td className="dir num" data-rotulo="Quantidade"><b>{num(l.quantidade)}</b> {unidadeTexto(l.quantidade, l.unidade)}</td>
+                      <td className="dir num" data-rotulo="Último preço">{reais(l.ultimo_preco) || '—'}</td>
+                      <td data-rotulo="Pedidos">{l.pedidos.map((p, j) => <span key={p}>{j > 0 && ', '}<Link href={`/painel/pedidos/${p}`}>nº {p}</Link></span>)}</td>
                     </tr>
                   ))}
                 </tbody>

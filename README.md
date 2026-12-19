@@ -93,6 +93,7 @@ O público é a equipe de serviços gerais, usando um tablet de 10 polegadas ent
 - **Alvos de toque de 48 a 64 px**, botões com verbo ("Enviar pedido", "Assinar e registrar") e mensagens de erro que dizem o que fazer.
 - **Azul-marinho e dourado** da marca do cartório na estrutura. A única cor forte fora disso são as quatro cores da coleta seletiva, que aparecem na tela de pesagem, no gráfico e na faixa da tela de entrada.
 - Funciona deitado e em pé: com o tablet em pé, o pedido vira uma barra fixa embaixo da tela.
+- No celular, as tabelas do painel viram cartões, cada valor com o nome do campo ao lado, e o menu lateral vira uma faixa que rola para o lado.
 
 ## Engenharia
 
