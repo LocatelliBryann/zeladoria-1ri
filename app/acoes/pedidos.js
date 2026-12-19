@@ -3,7 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { exigirUsuario } from '@/lib/auth';
 import { one, query, tx } from '@/lib/db';
 import { avisarCompras, urlBase } from '@/lib/avisos';
-import { htmlPedido } from '@/lib/email';
+import { emailCancelado, emailFaltou, emailPedido } from '@/lib/email-modelos';
 import { STATUS_PEDIDO, hoje, lerNumero, quantidadeTexto } from '@/lib/formato';
 
 const limpa = (s, max = 300) => String(s ?? '').trim().slice(0, max) || null;
@@ -32,7 +32,7 @@ export async function enviarPedido(payload) {
   if (!linhas.length && !livres.length) return { erro: 'O pedido está vazio.' };
 
   const ids = linhas.map((l) => Number(l.itemId)).filter(Number.isInteger);
-  const catalogo = ids.length ? await query('SELECT id, nome, unidade FROM itens WHERE id = ANY($1::int[]) AND ativo', [ids]) : [];
+  const catalogo = ids.length ? await query('SELECT id, nome, unidade, ultimo_preco FROM itens WHERE id = ANY($1::int[]) AND ativo', [ids]) : [];
   const porId = new Map(catalogo.map((i) => [i.id, i]));
 
   const itens = [];
@@ -40,7 +40,7 @@ export async function enviarPedido(payload) {
     const item = porId.get(Number(l.itemId));
     const q = lerNumero(l.quantidade);
     if (!item || !q || q <= 0 || q > 9999) continue;
-    itens.push({ item_id: item.id, nome: item.nome, unidade: item.unidade, quantidade: q, observacao: limpa(l.observacao), fora_do_catalogo: false });
+    itens.push({ item_id: item.id, nome: item.nome, unidade: item.unidade, quantidade: q, observacao: limpa(l.observacao), fora_do_catalogo: false, ultimo_preco: item.ultimo_preco });
   }
   for (const l of livres) {
     const nome = limpa(l.nome, 120);
@@ -52,7 +52,7 @@ export async function enviarPedido(payload) {
 
   const observacao = limpa(payload?.observacao, 600);
   const pedido = await tx(async (t) => {
-    const [p] = await t.query('INSERT INTO pedidos (usuario_id, observacao) VALUES ($1,$2) RETURNING id, observacao', [usuario.id, observacao]);
+    const [p] = await t.query('INSERT INTO pedidos (usuario_id, observacao) VALUES ($1,$2) RETURNING id, observacao, criado_em', [usuario.id, observacao]);
     for (const i of itens) {
       await t.query(
         `INSERT INTO pedido_itens (pedido_id, item_id, nome, unidade, quantidade, observacao, fora_do_catalogo)
@@ -68,7 +68,7 @@ export async function enviarPedido(payload) {
   const resumo = itens.map((i) => `• ${i.nome}: ${quantidadeTexto(i.quantidade, i.unidade)}${i.fora_do_catalogo ? ' (fora da lista)' : ''}${i.observacao ? ` _${i.observacao}_` : ''}`);
   await registrarAvisos(pedido.id, await avisarCompras({
     assunto: `Pedido de materiais nº ${pedido.id} — ${usuario.nome}`,
-    html: htmlPedido({ pedido, itens, solicitante: usuario.nome, link }),
+    html: emailPedido({ pedido, itens, solicitante: usuario.nome, link, criadoEm: pedido.criado_em }).html,
     texto: `Pedido nº ${pedido.id} enviado por ${usuario.nome}:\n${resumo.join('\n')}${observacao ? `\nRecado: ${observacao}` : ''}\n${link}`,
     rocket: `*Pedido de materiais nº ${pedido.id}* de ${usuario.nome}\n${resumo.join('\n')}${observacao ? `\n> ${observacao}` : ''}\n[Abrir no painel](${link})`,
   }));
@@ -158,6 +158,7 @@ export async function confirmarRecebimento(pedidoId, form) {
     const link = `${await urlBase()}/painel/pedidos/${pedidoId}`;
     await registrarAvisos(pedidoId, await avisarCompras({
       assunto: `Pedido nº ${pedidoId} chegou faltando itens`,
+      html: emailFaltou({ pedidoId, quem: usuario.nome, obs, link }).html,
       texto: `${usuario.nome} recebeu o pedido nº ${pedidoId}, mas faltou: ${obs}\n${link}`,
       rocket: `*Pedido nº ${pedidoId} chegou faltando itens*\n${usuario.nome} avisou: ${obs}\n[Abrir no painel](${link})`,
     }));
@@ -177,8 +178,10 @@ export async function cancelarMeuPedido(pedidoId) {
     await t.query("INSERT INTO pedido_eventos (pedido_id, usuario_id, acao) VALUES ($1,$2,'Cancelado por quem pediu')", [pedidoId, usuario.id]);
   });
   const link = `${await urlBase()}/painel/pedidos/${pedidoId}`;
+  const itens = await query('SELECT nome, unidade, quantidade, observacao, fora_do_catalogo FROM pedido_itens WHERE pedido_id = $1 ORDER BY id', [pedidoId]);
   await registrarAvisos(pedidoId, await avisarCompras({
     assunto: `Pedido nº ${pedidoId} cancelado`,
+    html: emailCancelado({ pedidoId, quem: usuario.nome, itens, link }).html,
     texto: `${usuario.nome} cancelou o pedido nº ${pedidoId}.\n${link}`,
     rocket: `Pedido nº ${pedidoId} foi *cancelado* por ${usuario.nome}. Não precisa comprar.\n[Abrir no painel](${link})`,
   }));

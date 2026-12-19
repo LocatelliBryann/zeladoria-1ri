@@ -2,6 +2,10 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.3.0] - 2026-12-19
+### Alterado
+- E-mails para compras com modelo próprio: cabeçalho com o logo, tabela de itens com o último preço e a estimativa do pedido, recado em destaque e botão para abrir o pedido no painel. Pedido cancelado, entrega com falta e o e-mail de teste usam o mesmo modelo.
+
 ## [1.2.1] - 2026-12-19
 ### Corrigido
 - Layout no celular: o painel não passa mais da largura da tela, as tabelas viram cartões com o nome de cada campo, a barra superior encurta o título e a tela inicial perde o espaço vazio pensado para o tablet.

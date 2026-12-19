@@ -7,6 +7,7 @@ import { one, query } from '@/lib/db';
 import { enviarRocket, webhookValido } from '@/lib/avisos';
 import { backupConfigurado, gerarBackup } from '@/lib/backup';
 import { destinatariosCompras, enviarEmail } from '@/lib/email';
+import { emailTeste as modeloTeste } from '@/lib/email-modelos';
 import { UNIDADES, lerNumero } from '@/lib/formato';
 
 const texto = (form, campo, max = 120) => String(form.get(campo) || '').trim().slice(0, max);
@@ -146,7 +147,7 @@ export async function emailTeste() {
   const r = await enviarEmail({
     para,
     assunto: 'Teste do sistema dos serviços gerais',
-    html: `<p>Este é um e-mail de teste enviado por ${usuario.nome}. Se ele chegou, os pedidos vão chegar também.</p>`,
+    html: modeloTeste({ quem: usuario.nome }).html,
     texto: `E-mail de teste enviado por ${usuario.nome}.`,
   });
   return r.ok ? { ok: `E-mail de teste enviado para ${para.join(', ')}.` } : { erro: `Não foi possível enviar: ${r.motivo}.` };
