@@ -2,6 +2,10 @@
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.3.1] - 2026-12-21
+### Alterado
+- Cópias de segurança podem ter um sufixo no nome (por exemplo, a cópia feita antes de apagar os testes) e continuam baixáveis pelo painel.
+
 ## [1.3.0] - 2026-12-19
 ### Alterado
 - E-mails para compras com modelo próprio: cabeçalho com o logo, tabela de itens com o último preço e a estimativa do pedido, recado em destaque e botão para abrir o pedido no painel. Pedido cancelado, entrega com falta e o e-mail de teste usam o mesmo modelo.
